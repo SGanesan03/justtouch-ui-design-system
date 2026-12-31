@@ -19,7 +19,12 @@ export function LandingPage() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="SaaS Landing Page" description="Full marketing landing page: hero, features, testimonials, pricing CTA." code="// Landing Page">
+      <PreviewWrapper title="SaaS Landing Page" description="Full marketing landing page: hero, features, testimonials, pricing CTA." code={`<LandingPage>
+  <HeroSection />
+  <FeatureSection />
+  <PricingSection />
+  <Footer />
+</LandingPage>`}>
         <div className="space-y-0">
           {/* Hero */}
           <div className="px-6 py-12 text-center space-y-5" style={{ background: `linear-gradient(160deg,${tint} 0%,#fff 70%)` }}>
@@ -52,7 +57,7 @@ export function LandingPage() {
           {/* Features */}
           <div className="px-6 py-10" style={{ background: '#fff', borderTop: `1px solid ${surface}` }}>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              {features.map(f => (
+            {features.map(f => (
                 <div key={f.title} className="p-5 rounded-2xl" style={{ border: `1px solid ${surface}` }}>
                   <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-3" style={{ background: tint }}>
                     <f.icon className="w-4 h-4" style={{ color: sky }} />
@@ -104,7 +109,11 @@ export function AboutPage() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="About Page" description="Company story, core values, and team grid." code="// About Page">
+      <PreviewWrapper title="About Page" description="Company story, core values, and team grid." code={`<AboutPage>
+  <CompanyStory />
+  <CoreValues />
+  <TeamGrid />
+</AboutPage>`}>
         <div className="space-y-0">
           <div className="px-6 py-10 text-center" style={{ background: tint }}>
             <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: sky }}>Our story</p>
@@ -155,7 +164,11 @@ export function BlogPage() {
   const filtered = cat === 'All' ? posts : posts.filter(p => p.cat === cat);
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Blog Page" description="Article index with category filters, post cards, and excerpts." code="// Blog Page">
+      <PreviewWrapper title="Blog Page" description="Article index with category filters, post cards, and excerpts." code={`<BlogPage>
+  <CategoryFilters />
+  <FeaturedArticle />
+  <ArticleGrid posts={posts} />
+</BlogPage>`}>
         <div className="px-6 py-10">
           <div className="flex items-center justify-between mb-6">
             <h1 className="text-2xl font-bold" style={{ color: navy }}>Blog</h1>
@@ -169,7 +182,7 @@ export function BlogPage() {
           </div>
           <div className="space-y-4">
             {filtered.map(p => (
-              <div key={p.title} className="p-5 rounded-2xl flex gap-4 cursor-pointer hover:shadow-sm transition"
+              <div key={p.title} className="p-5 rounded-2xl flex gap-4"
                 style={{ border: `1px solid ${surface}`, background: '#fff' }}>
                 <div className="w-20 h-20 rounded-xl shrink-0 flex items-center justify-center"
                   style={{ background: tint }}>
@@ -197,9 +210,13 @@ export function ContactPage() {
   const submit = (e: React.FormEvent) => { e.preventDefault(); setSent(true); setTimeout(() => setSent(false), 3000); };
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Contact Page" description="Full contact page with subject selector, form, and office info." code="// Contact Page">
+      <PreviewWrapper title="Contact Page" description="Full contact page with subject selector, form, and office info." code={`<ContactPage>
+  <OfficeLocations />
+  <ContactForm />
+  <SupportChannels />
+</ContactPage>`}>
         <div className="px-6 py-10">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 max-w-3xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-6 max-w-3xl mx-auto">
             <div className="md:col-span-2 space-y-5">
               <div>
                 <h1 className="text-2xl font-bold" style={{ color: navy }}>Contact us</h1>
@@ -221,7 +238,7 @@ export function ContactPage() {
             <div className="md:col-span-3">
               {!sent ? (
                 <form onSubmit={submit} className="space-y-3">
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input required value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
                       placeholder="Your name" className="px-3 py-2.5 text-sm rounded-lg focus:outline-none"
                       style={{ border: `1px solid ${muted}`, color: navy }} />
@@ -278,7 +295,11 @@ export function FAQPage() {
   );
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="FAQ Page" description="Searchable FAQ page with category tabs and accordion answers." code="// FAQ Page">
+      <PreviewWrapper title="FAQ Page" description="Searchable FAQ page with category tabs and accordion answers." code={`<FaqPage>
+  <FaqSearch />
+  <CategoryTabs />
+  <FaqAccordion groups={faqGroups} />
+</FaqPage>`}>
         <div className="px-6 py-10">
           <div className="text-center mb-6">
             <h1 className="text-2xl font-bold" style={{ color: navy }}>Frequently asked questions</h1>
@@ -336,7 +357,11 @@ export function LegalPage() {
   const content = section === 'privacy' ? privacy : terms;
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Legal Pages" description="Privacy Policy and Terms of Service with sticky section navigation." code="// Legal Page">
+      <PreviewWrapper title="Legal Pages" description="Privacy Policy and Terms of Service with sticky section navigation." code={`<LegalPage>
+  <DocumentNavigation />
+  <PolicySection id="privacy" />
+  <PolicySection id="terms" />
+</LegalPage>`}>
         <div className="px-6 py-10">
           <div className="flex gap-2 mb-6">
             {sections.map(s => (
@@ -367,7 +392,11 @@ export function LegalPage() {
 export function Error404Page({ onBack }: { onBack: () => void }) {
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="404 Page" description="Branded 404 error page with illustration and recovery actions." code="// 404 Page">
+      <PreviewWrapper title="404 Page" description="Branded 404 error page with illustration and recovery actions." code={`<ErrorPage status={404}>
+  <ErrorIllustration />
+  <HomeAction />
+  <SearchAction />
+</ErrorPage>`}>
         <div className="px-6 py-16 text-center space-y-6">
           <div className="relative w-32 h-32 mx-auto">
             <div className="absolute inset-0 rounded-3xl" style={{ background: tint }} />

@@ -10,6 +10,7 @@ export interface ComponentVariant {
 export interface NavItem {
   readonly id: string;
   readonly label: string;
+  /** @deprecated Base component counts are derived from BASE_VARIANTS_REGISTRY. */
   readonly count?: number;
   readonly badge?: string;
   readonly description: string;
@@ -31,7 +32,8 @@ export interface OverviewCardItem {
   readonly id: string;
   readonly category: string;
   readonly title: string;
-  readonly count: string;
+  /** @deprecated Overview counts are derived from implemented registry data. */
+  readonly count?: string;
   readonly previewType: PreviewType;
 }
 
@@ -61,6 +63,7 @@ export interface OnThisPageItem {
 // ─── Chat ────────────────────────────────────────────────────────────────────
 
 export interface ChatMessage {
+  readonly id: string;
   readonly sender: string;
   readonly text: string;
   readonly time: string;

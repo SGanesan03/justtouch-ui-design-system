@@ -68,8 +68,17 @@ export const Dropdowns = memo(function Dropdowns() {
       </PreviewWrapper>
 
       <PreviewWrapper id="dropdown-with-search" title="With search" description="Dropdown with an inline search filter."
-        code={`<div className="p-2 border-b border-slate-100">
-  <input type="text" placeholder="Search..." className="w-full px-2 py-1 text-sm rounded border border-slate-200" />
+        code={`<div className="rounded-xl border">
+  <div className="p-2 border-b">
+    <input
+      type="search"
+      placeholder="Search roles"
+      aria-label="Search roles"
+      className="w-full px-3 py-1.5"
+    />
+  </div>
+  <button type="button">Frontend</button>
+  <button type="button">Backend</button>
 </div>`}>
         <div className="p-10 flex items-start justify-center">
           <div className="w-64">
@@ -97,12 +106,16 @@ export const Dropdowns = memo(function Dropdowns() {
       </PreviewWrapper>
 
       <PreviewWrapper id="dropdown-grouped" title="Grouped options" description="Dropdown with labelled option groups."
-        code={`{Object.entries(groups).map(([group, opts]) => (
-  <div key={group}>
-    <p className="px-3 py-1.5 text-xs font-semibold text-slate-400 uppercase">{group}</p>
-    {opts.map((opt) => <button key={opt} className="...">{opt}</button>)}
-  </div>
-))}`}>
+        code={`<fieldset>
+  <legend>Role</legend>
+  <optgroup label="Engineering">
+    <option>Frontend</option>
+    <option>Backend</option>
+  </optgroup>
+  <optgroup label="Design">
+    <option>Product Designer</option>
+  </optgroup>
+</fieldset>`}>
         <div className="p-10 flex items-start justify-center">
           <div className="w-64">
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Role</label>

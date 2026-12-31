@@ -23,7 +23,7 @@ export function useComponentDemoState() {
       if (!chatInput.trim()) return;
       setChatMessages((prev) => [
         ...prev,
-        { sender: 'You', text: chatInput, time: 'Just now', me: true },
+        { id: `msg-${Date.now()}`, sender: 'You', text: chatInput, time: 'Just now', me: true },
       ]);
       setChatInput('');
     },

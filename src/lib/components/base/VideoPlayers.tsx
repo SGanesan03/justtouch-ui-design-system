@@ -88,10 +88,15 @@ export const VideoPlayers = memo(function VideoPlayers() {
 
       <PreviewWrapper id="vp-thumbnail" title="Thumbnail grid" description="Video thumbnail grid for playlists and galleries."
         code={`<div className="grid grid-cols-3 gap-3">
-  {videos.map((v) => (
-    <div key={v} className="aspect-video rounded-lg bg-gradient-to-br ... flex items-center justify-center cursor-pointer hover:opacity-90 transition">
-      <Play className="w-5 h-5 text-white/80" />
-    </div>
+  {videos.map((video) => (
+    <button
+      type="button"
+      key={video.id}
+      aria-label={\`Play \${video.title}\`}
+      className="aspect-video rounded-lg bg-slate-900"
+    >
+      <PlayIcon />
+    </button>
   ))}
 </div>`}>
         <div className="p-10 grid grid-cols-3 gap-3 max-w-md mx-auto">
@@ -103,7 +108,7 @@ export const VideoPlayers = memo(function VideoPlayers() {
             'from-slate-700 to-slate-900',
             'from-violet-800 to-purple-900',
           ].map((g, i) => (
-            <div key={i} className={`aspect-video rounded-lg bg-gradient-to-br ${g} flex items-center justify-center cursor-pointer hover:opacity-90 transition relative`}>
+            <div key={i} className={`aspect-video rounded-lg bg-gradient-to-br ${g} flex items-center justify-center relative`}>
               <Play className="w-5 h-5 text-white/80" />
               <span className="absolute bottom-1 right-1.5 text-[10px] text-white/70">4:12</span>
             </div>
@@ -135,7 +140,12 @@ export const VideoPlayers = memo(function VideoPlayers() {
       </PreviewWrapper>
 
       <PreviewWrapper id="vp-sizes" title="Sizes" description="Video player at different size scales."
-        code={`// SM: max-w-xs, MD: max-w-sm, LG: max-w-md`}>
+        code={`<video
+  className="w-full max-w-md rounded-xl"
+  controls
+  poster="/video-poster.jpg"
+  src="/demo-video.mp4"
+/>`}>
         <div className="p-10 flex flex-col items-center gap-6">
           {[
             { w: 'max-w-xs', label: 'SM' },

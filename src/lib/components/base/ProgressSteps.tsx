@@ -23,7 +23,13 @@ export const ProgressSteps = memo(function ProgressSteps() {
   return (
     <>
       <PreviewWrapper id="steps-horizontal" title="Horizontal" description="Horizontal step indicator with connector lines."
-        code={`<ol className="flex items-center w-full">{steps.map((s, i) => (<li key={s.title} className="flex items-center flex-1 last:flex-none">...</li>))}</ol>`}>
+        code={`<ol className="flex items-center w-full">
+  {steps.map((step) => (
+    <li key={step.title} className="flex-1">
+      <ProgressStep {...step} />
+    </li>
+  ))}
+</ol>`}>
         <div className="p-10">
           <ol className="flex items-center w-full">
             {ONBOARDING.map((s, i) => (
@@ -48,7 +54,14 @@ export const ProgressSteps = memo(function ProgressSteps() {
       </PreviewWrapper>
 
       <PreviewWrapper id="steps-vertical" title="Vertical" description="Vertical step list with connector lines."
-        code={`<ol className="space-y-0">{steps.map((s, i) => (<li key={s.title} className="flex gap-4">...</li>))}</ol>`}>
+        code={`<ol className="space-y-0">
+  {steps.map((step) => (
+    <li key={step.title} className="flex gap-4">
+      <ProgressStepIndicator step={step} />
+      <ProgressStepContent step={step} />
+    </li>
+  ))}
+</ol>`}>
         <div className="p-10 max-w-xs mx-auto">
           <ol>
             {ONBOARDING.map((s, i) => (
@@ -73,7 +86,14 @@ export const ProgressSteps = memo(function ProgressSteps() {
       </PreviewWrapper>
 
       <PreviewWrapper id="steps-numbered" title="Numbered" description="Simple numbered step indicator with top border accent."
-        code={`<div className="grid grid-cols-4 gap-4">{steps.map(s => (<div key={s.title} className="pt-3 border-t-2 border-brand-600">...</div>))}</div>`}>
+        code={`<div className="grid grid-cols-4 gap-4">
+  {steps.map((step, index) => (
+    <div key={step.title} className="pt-3 border-t-2">
+      <span>Step {index + 1}</span>
+      <strong>{step.title}</strong>
+    </div>
+  ))}
+</div>`}>
         <div className="p-10">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {ONBOARDING.map((s) => (

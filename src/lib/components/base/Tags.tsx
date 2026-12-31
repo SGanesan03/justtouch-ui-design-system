@@ -75,14 +75,24 @@ export const Tags = memo(function Tags() {
 
       <PreviewWrapper id="tags-input" title="Tag input" description="Interactive tag input with add and remove."
         code={`const [tags, setTags] = useState(['React', 'TypeScript']);
-const add = () => { if (input.trim()) setTags(p => [...p, input.trim()]); setInput(''); };
+const [input, setInput] = useState('');
 
-<div className="flex flex-wrap gap-2 mb-2">
-  {tags.map((t) => <span key={t} className="...removable tag...">{t}</span>)}
-</div>
-<div className="flex gap-2">
-  <input value={input} onChange={(e) => setInput(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder="Add a tag…" className="..." />
-  <button onClick={add}>Add</button>
+const add = () => {
+  if (input.trim()) {
+    setTags((current) => [...current, input.trim()]);
+    setInput('');
+  }
+};
+
+<div className="flex flex-wrap gap-2">
+  {tags.map((tag) => (
+    <span key={tag} className="inline-flex items-center gap-1 px-2 py-1 rounded-full">
+      {tag}
+      <button type="button" aria-label={\`Remove \${tag}\`}>×</button>
+    </span>
+  ))}
+  <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Add a tag" />
+  <button type="button" onClick={add}>Add</button>
 </div>`}>
         <div className="p-10 max-w-sm mx-auto space-y-3">
           <div className="flex flex-wrap gap-2">

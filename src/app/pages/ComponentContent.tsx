@@ -36,6 +36,69 @@ interface ComponentContentProps {
   darkMode?: boolean;
 }
 
+const getImplementedVariantCount = (id: string) =>
+  BASE_VARIANTS_REGISTRY[id]?.length ?? 1;
+
+// ── Static maps (no props) — defined once at module level ───────────────────
+const BASE_COMPONENT_MAP: Record<string, React.ReactNode> = {
+  'avatars':                  <Avatars />,
+  'badge-groups':             <BadgeGroups />,
+  'badges':                   <Badges />,
+  'button-groups':            <ButtonGroups />,
+  'buttons':                  <Buttons />,
+  'checkboxes':               <Checkboxes />,
+  'context-menus':            <ContextMenus />,
+  'credit-cards':             <CreditCards />,
+  'dropdowns':                <Dropdowns />,
+  'featured-icons':           <FeaturedIcons />,
+  'illustrations':            <Illustrations />,
+  'inputs':                   <Inputs />,
+  'mobile-app-store-buttons': <MobileAppStoreButtons />,
+  'multi-select':             <MultiSelect />,
+  'qr-codes':                 <QRCodes />,
+  'radio-buttons':            <RadioButtons />,
+  'radio-groups':             <RadioGroups />,
+  'rating-badge-and-stars':   <RatingBadgeAndStars />,
+  'select':                   <Select />,
+  'sliders':                  <Sliders />,
+  'social-buttons':           <SocialButtons />,
+  'tags':                     <Tags />,
+  'text-editors':             <TextEditors />,
+  'textarea':                 <Textarea />,
+  'toggles':                  <Toggles />,
+  'tooltips':                 <Tooltips />,
+  'utility-buttons':          <UtilityButtons />,
+  'verification-code-inputs': <VerificationCodeInputs />,
+  'video-players':            <VideoPlayers />,
+  'loading-indicators':       <LoadingIndicators />,
+  'progress-steps':           <ProgressSteps />,
+};
+
+const APP_EXAMPLE_MAP: Record<string, React.ReactNode> = {
+  'dashboards-01':          <AnalyticsDashboard />,
+  'dashboards-02':          <OperationsDashboard />,
+  'settings-pages-01':      <ProfileSettings />,
+  'settings-pages-02':      <BillingSettings />,
+  'informational-pages-01': <HelpCenter />,
+  'informational-pages-02': <Changelog />,
+};
+
+const MARKETING_COMP_MAP: Record<string, React.ReactNode> = {
+  'hero-sections':         <HeroSection />,
+  'feature-sections':      <FeatureSection />,
+  'cta-sections':          <CTASection />,
+  'testimonials':          <TestimonialsSection />,
+  'pricing-sections':      <PricingSection />,
+  'faq-sections':          <FAQSection />,
+  'footers':               <FooterSection />,
+  'banners':               <BannerSection />,
+  'blog-sections':         <BlogSection />,
+  'contact-sections':      <ContactSection />,
+  'team-sections':         <TeamSection />,
+  'newsletter-cta':        <NewsletterCTA />,
+  'social-proof-sections': <SocialProofSection />,
+};
+
 export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId, onSelectPage, onVariantsChange, darkMode = false }) => {
   const {
     searchFilter, setSearchFilter,
@@ -54,7 +117,7 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
   // SECONDARY OVERVIEWS
   if (activePageId === 'app-ui-overview' || activePageId === 'marketing-overview') {
     const categoryLabel = activePageId === 'app-ui-overview' ? 'Application UI' : 'Marketing Components';
-    const color = activePageId === 'app-ui-overview' ? P.amber : P.amberDark;
+    const color = activePageId === 'app-ui-overview' ? P.olive : P.textMid;
     const cards = OVERVIEW_CATALOG.filter((c) => c.category === categoryLabel);
     return (
       <div>
@@ -75,7 +138,7 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
               </div>
               <div className="p-3.5">
                 <h3 className="text-sm font-semibold" style={{ color: darkMode ? P.cream : P.forest }}>{item.title}</h3>
-                <p className="text-xs mt-0.5" style={{ color: P.textMuted }}>{item.count}</p>
+                <p className="text-xs mt-0.5" style={{ color: P.textMuted }}>{getImplementedVariantCount(item.id)} variants</p>
               </div>
             </button>
           ))}
@@ -88,8 +151,8 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
   if (activePageId === 'overview') {
     const groups = [
       { label: 'Base Components',      color: P.olive },
-      { label: 'Application UI',       color: P.amber },
-      { label: 'Marketing Components', color: P.amberDark },
+      { label: 'Application UI',       color: P.olive },
+      { label: 'Marketing Components', color: P.textMid },
     ];
     const filteredCards = OVERVIEW_CATALOG.filter(
       (c) => matchesSearch(c.title, searchFilter) || matchesSearch(c.category, searchFilter),
@@ -128,7 +191,7 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
                     </div>
                     <div className="p-3.5">
                       <h3 className="text-sm font-semibold" style={{ color: darkMode ? P.cream : P.forest }}>{item.title}</h3>
-                      <p className="text-xs mt-0.5" style={{ color: P.textMuted }}>{item.count}</p>
+                      <p className="text-xs mt-0.5" style={{ color: P.textMuted }}>{getImplementedVariantCount(item.id)} variants</p>
                     </div>
                   </button>
                 ))}
@@ -146,10 +209,13 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
       <div className="space-y-8">
         <PreviewWrapper title="KPI Metric Cards" description="Interactive metric cards with live delta indicators."
           darkMode={darkMode}
-          code={`<div style={{background:'${P.creamMid}',border:'1px solid ${P.creamMuted}'}} className="p-5 rounded-xl">...</div>`}>
-          <div className="p-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          code={`<article className="p-5 rounded-xl" style={{ background: '${P.creamMid}', border: '1px solid ${P.creamMuted}' }}>
+  <p className="text-sm">Monthly recurring revenue</p>
+  <strong className="text-2xl">₹18,42,500</strong>
+</article>`}>
+          <div className="p-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {KPI_METRICS.map((m) => (
-              <div key={m.title} className="p-5 rounded-xl cursor-pointer transition-all hover:shadow-md"
+              <div key={m.title} className="p-5 rounded-xl transition-all hover:shadow-md"
                 style={{ background: darkMode ? P.forestMid : P.creamMid, border: `1px solid ${darkMode ? P.forestMid : P.creamMuted}` }}>
                 <p className="text-xs font-medium" style={{ color: P.textMuted }}>{m.title}</p>
                 <div className="mt-3 flex items-baseline justify-between">
@@ -165,7 +231,10 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
         </PreviewWrapper>
         <PreviewWrapper title="Line Chart & Donut" description="SVG area chart and device breakdown donut."
           darkMode={darkMode}
-          code={`// SVG area chart with olive + amber strokes`}>
+          code={`<div className="grid gap-4">
+  <svg aria-label="Revenue chart" />
+  <DonutChart data={deviceData} />
+</div>`}>
           <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 p-5 rounded-xl" style={{ border: `1px solid ${darkMode ? P.forestMid : P.creamMuted}`, background: darkMode ? P.forest : '#fff' }}>
               <div className="flex items-center justify-between mb-4">
@@ -173,17 +242,19 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
                   <h4 className="text-sm font-semibold" style={{ color: darkMode ? P.textLight : P.forest }}>Downloads (Last 7 Months)</h4>
                   <p className="text-xs" style={{ color: P.textMuted }}>React + Tailwind installs</p>
                 </div>
-                <span className="text-xs font-semibold" style={{ color: P.amberDark }}>+32% YoY</span>
+                <span className="text-xs font-semibold" style={{ color: P.olive }}>+32% YoY</span>
               </div>
-              <svg viewBox="0 0 400 130" className="w-full h-36">
-                <defs><linearGradient id="jtG" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={P.olive} stopOpacity="0.3" />
-                  <stop offset="100%" stopColor={P.olive} stopOpacity="0" />
-                </linearGradient></defs>
-                <path d="M0 105 L65 88 L130 92 L195 60 L260 66 L325 32 L400 18 L400 130 L0 130 Z" fill="url(#jtG)" />
-                <path d="M0 105 L65 88 L130 92 L195 60 L260 66 L325 32 L400 18" fill="none" stroke={P.olive} strokeWidth="2.5" />
-                <path d="M0 115 L65 100 L130 105 L195 80 L260 85 L325 55 L400 40" fill="none" stroke={P.amber} strokeWidth="1.5" strokeDasharray="4 2" />
-              </svg>
+              <div className="overflow-x-auto">
+                <svg viewBox="0 0 400 130" className="w-full h-28 min-w-[300px]">
+                  <defs><linearGradient id="jtG" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={P.olive} stopOpacity="0.3" />
+                    <stop offset="100%" stopColor={P.olive} stopOpacity="0" />
+                  </linearGradient></defs>
+                  <path d="M0 105 L65 88 L130 92 L195 60 L260 66 L325 32 L400 18 L400 130 L0 130 Z" fill="url(#jtG)" />
+                  <path d="M0 105 L65 88 L130 92 L195 60 L260 66 L325 32 L400 18" fill="none" stroke={P.olive} strokeWidth="2.5" />
+                  <path d="M0 115 L65 100 L130 105 L195 80 L260 85 L325 55 L400 40" fill="none" stroke={P.amber} strokeWidth="1.5" strokeDasharray="4 2" />
+                </svg>
+              </div>
             </div>
             <div className="p-5 rounded-xl flex flex-col items-center justify-center text-center"
               style={{ border: `1px solid ${darkMode ? P.forestMid : P.creamMuted}`, background: darkMode ? P.forest : '#fff' }}>
@@ -208,14 +279,21 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
     return (
       <PreviewWrapper title="Team Data Table" description="Interactive searchable table with status badges and pagination."
         darkMode={darkMode}
-        code={`<table className="w-full text-left">...</table>`}>
+        code={`<table className="w-full text-left">
+  <thead>
+    <tr><th>Member</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Selvaraj K</td><td>Active</td></tr>
+  </tbody>
+</table>`}>
         <div>
           <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             style={{ borderBottom: `1px solid ${darkMode ? P.forestMid : P.creamMuted}` }}>
             <div className="flex items-center gap-2">
               <h4 className="text-sm font-semibold" style={{ color: darkMode ? P.textLight : P.forest }}>Team members</h4>
               <span className="px-2 py-0.5 rounded-full text-xs font-semibold"
-                style={{ background: darkMode ? P.forestMid : P.creamMid, color: P.amberDark }}>{rows.length} users</span>
+                style={{ background: darkMode ? P.forestMid : P.creamMid, color: P.olive }}>{rows.length} users</span>
             </div>
             <div className="relative w-full sm:w-64">
               <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2" style={{ color: P.textMuted }} />
@@ -262,7 +340,7 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
               {[1,2,3,4].map((p) => (
                 <button key={p} onClick={() => setCurrentPageNum(p)}
                   className="w-7 h-7 rounded-lg font-semibold transition"
-                  style={{ background: currentPageNum === p ? (darkMode ? P.forestMid : P.creamMid) : 'transparent', color: currentPageNum === p ? P.amberDark : P.textMuted }}>{p}</button>
+                  style={{ background: currentPageNum === p ? (darkMode ? P.forestMid : P.creamMid) : 'transparent', color: currentPageNum === p ? P.olive : P.textMuted }}>{p}</button>
               ))}
             </div>
             <button onClick={nextPage}
@@ -282,7 +360,11 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
       <div className="space-y-8">
         <PreviewWrapper title="Confirmation Modal" description="Interactive dialog overlay with confirm/cancel actions."
           darkMode={darkMode}
-          code={`<div style={{border:'2px solid ${P.amber}'}} className="p-6 rounded-2xl bg-white max-w-md mx-auto">...</div>`}>
+          code={`<dialog open className="p-6 rounded-2xl border max-w-md mx-auto">
+  <h2>Confirm deletion</h2>
+  <p>This action cannot be undone.</p>
+  <button type="button">Delete</button>
+</dialog>`}>
           <div className="p-6 space-y-4">
             <div className="flex items-center justify-between p-4 rounded-xl"
               style={{ border: `1px solid ${P.creamMuted}`, background: P.creamMid }}>
@@ -321,7 +403,10 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
       <div className="space-y-8">
         <PreviewWrapper title="Toast Notifications" description="Semantic alert banners for success, warning, error, and info states."
           darkMode={darkMode}
-          code={`<div style={{border:'1px solid ${P.amber}',background:'${P.creamMid}'}} className="p-4 rounded-xl flex items-center gap-3">...</div>`}>
+          code={`<div role="status" className="p-4 rounded-xl flex items-center gap-3">
+  <CheckCircleIcon />
+  <p>Component published successfully.</p>
+</div>`}>
           <div className="p-6 space-y-3">
             {[
               { icon: CheckCircle2, label: 'Success', msg: 'Component published successfully.',        bg: '#d1fae5', border: '#6ee7b7', color: '#065f46' },
@@ -351,7 +436,11 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
       <div className="space-y-8">
         <PreviewWrapper title="Top Navigation Bar" description="Responsive header with logo, nav links, search, and user menu."
           darkMode={darkMode}
-          code={`<header style={{background:'${P.forest}'}} className="h-14 px-6 flex items-center justify-between">...</header>`}>
+          code={`<header className="h-14 px-6 flex items-center justify-between">
+  <Logo />
+  <nav aria-label="Primary"><NavLinks /></nav>
+  <UserMenu />
+</header>`}>
           <div>
             <div className="h-14 px-6 flex items-center justify-between" style={{ background: P.forest }}>
               <div className="flex items-center gap-6">
@@ -418,8 +507,8 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
           code={`// Interactive Chat Feed`}>
           <div className="p-4 flex flex-col justify-between h-72">
             <div className="space-y-3 overflow-y-auto flex-1 pr-1">
-              {chatMessages.map((m, idx) => (
-                <div key={idx} className={`flex flex-col ${m.me ? 'items-end' : 'items-start'}`}>
+              {chatMessages.map((m) => (
+                <div key={m.id} className={`flex flex-col ${m.me ? 'items-end' : 'items-start'}`}>
                   <span className="text-[10px] mb-0.5" style={{ color: P.textMuted }}>{m.sender} · {m.time}</span>
                   <div className="px-3 py-2 rounded-xl text-xs max-w-[80%]"
                     style={{ background: m.me ? P.olive : P.creamMid, color: m.me ? '#fff' : P.forest }}>
@@ -443,47 +532,13 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
 
 
 
-  // BASE COMPONENTS — individual pages
-  const BASE_COMPONENT_MAP: Record<string, React.ReactNode> = {
-    'avatars':                  <Avatars />,
-    'badge-groups':             <BadgeGroups />,
-    'badges':                   <Badges />,
-    'button-groups':            <ButtonGroups />,
-    'buttons':                  <Buttons />,
-    'checkboxes':               <Checkboxes />,
-    'context-menus':            <ContextMenus />,
-    'credit-cards':             <CreditCards />,
-    'dropdowns':                <Dropdowns />,
-    'featured-icons':           <FeaturedIcons />,
-    'illustrations':            <Illustrations />,
-    'inputs':                   <Inputs />,
-    'mobile-app-store-buttons': <MobileAppStoreButtons />,
-    'multi-select':             <MultiSelect />,
-    'qr-codes':                 <QRCodes />,
-    'radio-buttons':            <RadioButtons />,
-    'radio-groups':             <RadioGroups />,
-    'rating-badge-and-stars':   <RatingBadgeAndStars />,
-    'select':                   <Select />,
-    'sliders':                  <Sliders />,
-    'social-buttons':           <SocialButtons />,
-    'tags':                     <Tags />,
-    'text-editors':             <TextEditors />,
-    'textarea':                 <Textarea />,
-    'toggles':                  <Toggles />,
-    'tooltips':                 <Tooltips />,
-    'utility-buttons':          <UtilityButtons />,
-    'verification-code-inputs': <VerificationCodeInputs />,
-    'video-players':            <VideoPlayers />,
-    'loading-indicators':       <LoadingIndicators />,
-    'progress-steps':           <ProgressSteps />,
-  };
-
+  // BASE COMPONENTS — individual pages (static, no props — defined outside component)
   if (activePageId in BASE_COMPONENT_MAP) {
     return <div>{BASE_COMPONENT_MAP[activePageId]}</div>;
   }
 
-  // SHARED PAGES — handled by dedicated components
-  const SHARED_MAP: Record<string, React.ReactNode> = {
+  // SHARED PAGES — error-pages needs onSelectPage callback
+  const sharedMap: Record<string, React.ReactNode> = {
     'login-pages':           <LoginPage />,
     'signup-pages':          <SignupPage />,
     'verification-pages':    <VerificationPage />,
@@ -492,39 +547,16 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
     'error-pages':           <ErrorPage onBack={() => onSelectPage('overview')} />,
     'email-templates':       <EmailTemplatePage />,
   };
-  if (activePageId in SHARED_MAP) return <div>{SHARED_MAP[activePageId]}</div>;
+  if (activePageId in sharedMap) return <div>{sharedMap[activePageId]}</div>;
 
-  // APPLICATION EXAMPLES
-  const APP_EXAMPLE_MAP: Record<string, React.ReactNode> = {
-    'dashboards-01':          <AnalyticsDashboard />,
-    'dashboards-02':          <OperationsDashboard />,
-    'settings-pages-01':      <ProfileSettings />,
-    'settings-pages-02':      <BillingSettings />,
-    'informational-pages-01': <HelpCenter />,
-    'informational-pages-02': <Changelog />,
-  };
+  // APPLICATION EXAMPLES — static, no props
   if (activePageId in APP_EXAMPLE_MAP) return <div>{APP_EXAMPLE_MAP[activePageId]}</div>;
 
-  // MARKETING COMPONENTS
-  const MARKETING_COMP_MAP: Record<string, React.ReactNode> = {
-    'hero-sections':         <HeroSection />,
-    'feature-sections':      <FeatureSection />,
-    'cta-sections':          <CTASection />,
-    'testimonials':          <TestimonialsSection />,
-    'pricing-sections':      <PricingSection />,
-    'faq-sections':          <FAQSection />,
-    'footers':               <FooterSection />,
-    'banners':               <BannerSection />,
-    'blog-sections':         <BlogSection />,
-    'contact-sections':      <ContactSection />,
-    'team-sections':         <TeamSection />,
-    'newsletter-cta':        <NewsletterCTA />,
-    'social-proof-sections': <SocialProofSection />,
-  };
+  // MARKETING COMPONENTS — static, no props
   if (activePageId in MARKETING_COMP_MAP) return <div>{MARKETING_COMP_MAP[activePageId]}</div>;
 
-  // MARKETING PAGES
-  const MARKETING_PAGE_MAP: Record<string, React.ReactNode> = {
+  // MARKETING PAGES — error-404-pages needs onSelectPage callback
+  const marketingPageMap: Record<string, React.ReactNode> = {
     'landing-pages':   <MktLandingPage />,
     'about-pages':     <AboutPage />,
     'blog-pages':      <BlogPage />,
@@ -533,7 +565,7 @@ export const ComponentContent: React.FC<ComponentContentProps> = ({ activePageId
     'legal-pages':     <LegalPage />,
     'error-404-pages': <Error404Page onBack={() => onSelectPage('overview')} />,
   };
-  if (activePageId in MARKETING_PAGE_MAP) return <div>{MARKETING_PAGE_MAP[activePageId]}</div>;
+  if (activePageId in marketingPageMap) return <div>{marketingPageMap[activePageId]}</div>;
 
   // Fallback — FAQ + Newsletter CTA
   return (

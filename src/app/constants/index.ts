@@ -58,18 +58,18 @@ export const LOGO_ICON_SIZES: Record<LogoSize, string> = {
 // ─── Landing Page ─────────────────────────────────────────────────────────────
 
 export const LANDING_STATS = [
-  { label: 'Total Components',    value: '240+',       delta: '+18 this release',          page: 'overview'    },
-  { label: 'Application UI',      value: '86 blocks',  delta: 'Charts, Tables, Modals',    page: 'tables'      },
-  { label: 'Marketing Sections',  value: '64 blocks',  delta: 'Heroes, Pricing, About',    page: 'about-pages' },
-  { label: 'Design Tokens',       value: '100% Typed', delta: 'Tailwind + CSS Vars',       page: 'colors'      },
+  { label: 'Base Components',    value: '31 groups', delta: 'Primitives and form controls', page: 'overview' },
+  { label: 'Application UI',     value: '10 groups', delta: 'Charts, Tables, Modals',       page: 'tables' },
+  { label: 'Marketing Sections', value: '13 groups', delta: 'Heroes, Pricing, Footers',     page: 'hero-sections' },
+  { label: 'Design Tokens',      value: 'Typed',     delta: 'CSS variables + TypeScript',  page: 'overview' },
 ] as const;
 
 export const LANDING_NAV_LINKS = [
-  { label: 'Components', page: 'overview'      },
-  { label: 'Docs',       page: 'introduction'  },
-  { label: 'Templates',  page: 'dashboards'    },
+  { label: 'Components', page: 'overview' },
+  { label: 'Base UI',    page: 'buttons' },
+  { label: 'Templates',  page: 'dashboards-01' },
   { label: 'Pricing',    page: 'pricing-pages' },
-  { label: 'Icons',      page: 'icons'         },
+  { label: 'Marketing',  page: 'hero-sections' },
 ] as const;
 
 // ─── Component Demo ───────────────────────────────────────────────────────────
@@ -133,6 +133,6 @@ export const COMPANY_STATS = [
 ] as const;
 
 export const INITIAL_CHAT_MESSAGES = [
-  { sender: 'Ananya', text: 'Hey team! JustTouch UI v4 tokens are live in staging.', time: '10:14 AM', me: false },
-  { sender: 'You',    text: 'Awesome, testing the dark mode contrast on Data Tables now.', time: '10:16 AM', me: true  },
+  { id: 'msg-1', sender: 'Ananya', text: 'Hey team! JustTouch UI v4 tokens are live in staging.', time: '10:14 AM', me: false },
+  { id: 'msg-2', sender: 'You',    text: 'Awesome, testing the dark mode contrast on Data Tables now.', time: '10:16 AM', me: true  },
 ] as const;

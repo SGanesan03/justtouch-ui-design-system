@@ -69,7 +69,11 @@ export const CreditCards = memo(function CreditCards() {
       </PreviewWrapper>
 
       <PreviewWrapper id="card-sizes" title="Sizes" description="Card component at different size scales."
-        code={`<div className="w-56 h-36 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 p-4 text-white">...</div>`}>
+        code={`<div className="grid gap-4">
+  <CreditCard size="sm" last4="3310" />
+  <CreditCard size="md" last4="3310" />
+  <CreditCard size="lg" last4="3310" />
+</div>`}>
         <div className="p-10 flex flex-wrap items-end justify-center gap-6">
           {[
             { w: 'w-48 h-32', p: 'p-3', num: 'text-xs', label: 'SM' },

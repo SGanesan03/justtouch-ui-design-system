@@ -143,7 +143,7 @@ export const OverviewThumbnail = memo<{ type: PreviewType }>(function OverviewTh
           style={{ ...T.card, background: P.creamMid }}>
           <div className="w-28 rounded-md border p-2 shadow-sm text-center"
             style={{ background: P.cream, borderColor: P.creamMuted }}>
-            <div className="w-3 h-3 rounded-full mx-auto mb-1 flex items-center justify-center text-[7px]"
+            <div aria-hidden="true" className="w-3 h-3 rounded-full mx-auto mb-1 flex items-center justify-center text-[7px]"
               style={{ background: '#d1fae5', color: '#065f46' }}>✓</div>
             <div className="text-[7px] font-semibold" style={{ color: T.text }}>Published!</div>
             <div className="mt-1.5 flex gap-1 justify-center">
@@ -175,7 +175,7 @@ export const OverviewThumbnail = memo<{ type: PreviewType }>(function OverviewTh
             style={{ borderColor: P.creamMuted, color: P.textMuted }}>
             <span>← Prev</span>
             <span className="px-1 rounded font-bold"
-              style={{ background: P.creamMid, color: P.amberDark }}>1</span>
+              style={{ background: P.creamMid, color: P.textMid }}>1</span>
             <span>2</span><span>3</span>
             <span>Next →</span>
           </div>
@@ -235,9 +235,9 @@ export const OverviewThumbnail = memo<{ type: PreviewType }>(function OverviewTh
           </div>
           <div className="flex gap-1.5">
             <span className="px-2 py-0.5 rounded text-[7px] font-medium"
-              style={{ background: P.creamMid, color: P.amberDark }}>Tertiary</span>
+              style={{ background: P.creamMid, color: P.textMid }}>Tertiary</span>
             <span className="px-2 py-0.5 rounded text-white text-[7px] font-medium"
-              style={{ background: P.amberDark }}>Action</span>
+              style={{ background: P.olive }}>Action</span>
           </div>
         </div>
       );
@@ -248,9 +248,9 @@ export const OverviewThumbnail = memo<{ type: PreviewType }>(function OverviewTh
           <span className="px-2 py-0.5 rounded-full text-[7px] font-medium"
             style={{ background: '#d1fae5', color: '#065f46' }}>● Active</span>
           <span className="px-2 py-0.5 rounded-full text-[7px] font-medium"
-            style={{ background: P.creamMid, color: P.amberDark }}>New v4.0</span>
+            style={{ background: P.creamMid, color: P.textMid }}>New v4.0</span>
           <span className="px-2 py-0.5 rounded-full text-[7px] font-medium"
-            style={{ background: `${P.amber}25`, color: P.amberDark }}>Pending</span>
+            style={{ background: `${P.amber}25`, color: P.textMid }}>Pending</span>
           <span className="px-2 py-0.5 rounded-full text-[7px] font-medium"
             style={{ background: '#fee2e2', color: '#991b1b' }}>Archived</span>
         </div>
@@ -298,7 +298,7 @@ export const OverviewThumbnail = memo<{ type: PreviewType }>(function OverviewTh
     default:
       return (
         <div className="w-40 h-24 rounded-lg p-2.5 shadow-xs flex flex-col items-center justify-center text-center" style={T.card}>
-          <span className="text-[6px] font-semibold" style={{ color: P.amberDark }}>About us</span>
+          <span className="text-[6px] font-semibold" style={{ color: P.olive }}>About us</span>
           <div className="text-[9px] font-bold mt-0.5" style={{ color: T.text }}>About the company</div>
           <div className="w-20 h-1 rounded mt-1.5" style={{ background: P.creamMuted }} />
         </div>

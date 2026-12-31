@@ -100,11 +100,11 @@ export const ContextMenus = memo(function ContextMenus() {
       </PreviewWrapper>
 
       <PreviewWrapper id="ctx-with-divider" title="With divider" description="Context menu with a section divider."
-        code={`<div className="py-1">
-  <button className="...">Edit</button>
-  <button className="...">Duplicate</button>
-  <div className="my-1 border-t border-slate-100" />
-  <button className="...">Archive</button>
+        code={`<div role="menu" className="w-52 rounded-xl border py-1">
+  <button role="menuitem">Edit</button>
+  <button role="menuitem">Duplicate</button>
+  <div role="separator" className="my-1 border-t" />
+  <button role="menuitem">Archive</button>
 </div>`}>
         <div className="p-10 flex items-start justify-center">
           <div className="w-52 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-lg py-1">

@@ -11,9 +11,9 @@
 
 export const P = {
   // ── Neutrals — the dominant surfaces ─────────────────────────────────────────
-  forest:      '#1A1A1F',   // near-black — dark mode page bg
-  forestDeep:  '#111114',   // darkest dark mode bg
-  forestMid:   '#2C2C33',   // dark mode card / border
+  forest:      '#1B1B20',   // near-black — dark mode page bg
+  forestDeep:  '#111216',   // darkest dark mode bg
+  forestMid:   '#28282F',   // dark mode card / border
   olive:       '#6A1B4D',   // plum — brand / active (accent only)
   oliveMid:    '#8B2E63',   // plum hover
 
@@ -22,7 +22,7 @@ export const P = {
   amberDark:   '#C6A24B',   // gold — primary CTA color
 
   // ── Light surfaces — white-based, not pink ────────────────────────────────────
-  cream:       '#F8F8F9',   // page background (off-white, neutral)
+  cream:       'rgb(248, 248, 249)',   // page background (off-white, neutral)
   creamMid:    '#F1F1F3',   // card alt / subtle bg
   creamMuted:  '#E4E4E7',   // borders, dividers
   creamDark:   '#A1A1AA',   // muted text on dark bg
@@ -33,6 +33,15 @@ export const P = {
   textMuted:   '#71717A',   // muted / placeholder
   textLight:   '#FAFAFA',   // primary text dark mode
   textLightMid:'#A1A1AA',   // secondary text dark mode
+
+  success: '#15803D',
+  successBg: '#DCFCE7',
+  warning: '#A16207',
+  warningBg: '#FEF3C7',
+  error: '#B91C1C',
+  errorBg: '#FEE2E2',
+  info: '#1D4ED8',
+  infoBg: '#DBEAFE',
 } as const;
 
 export type PaletteKey = keyof typeof P;
@@ -54,6 +63,14 @@ export const LIGHT = {
   sidebarBg:    '#FFFFFF',
   sidebarBorder:P.creamMuted,
   headerBg:     'rgba(255,255,255,0.92)',
+  success: P.success,
+  successBg: P.successBg,
+  warning: P.warning,
+  warningBg: P.warningBg,
+  error: P.error,
+  errorBg: P.errorBg,
+  info: P.info,
+  infoBg: P.infoBg,
 } as const;
 
 /** Dark mode semantic tokens */
@@ -61,16 +78,24 @@ export const DARK = {
   pageBg:       P.forestDeep,
   cardBg:       P.forest,
   cardBgAlt:    P.forestMid,
-  border:       P.forestMid,
-  borderStrong: '#3F3F46',
+  border:       '#303038',
+  borderStrong: '#454550',
   text:         P.textLight,
-  textSub:      P.creamDark,
-  textMuted:    '#71717A',
-  accent:       P.olive,
-  accentDark:   P.amberDark,
-  brand:        P.olive,
+  textSub:      '#C1C1C9',
+  textMuted:    '#A7A7B1',
+  accent:       '#C77CA5',
+  accentDark:   P.amber,
+  brand:        P.oliveMid,
   brandDark:    P.oliveMid,
   sidebarBg:    P.forest,
-  sidebarBorder:P.forestMid,
-  headerBg:     'rgba(17,17,20,0.95)',
+  sidebarBorder:'#303038',
+  headerBg:     'rgba(17,18,22,0.96)',
+  success: '#86EFAC',
+  successBg: '#14532D',
+  warning: '#FDE68A',
+  warningBg: '#78350F',
+  error: '#FCA5A5',
+  errorBg: '#7F1D1D',
+  info: '#93C5FD',
+  infoBg: '#1E3A8A',
 } as const;

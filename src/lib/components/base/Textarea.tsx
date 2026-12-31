@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useState } from 'react';
 import { PreviewWrapper } from '@components/PreviewWrapper';
 import type { OnThisPageItem } from '@justtouch/ui';
 
@@ -14,6 +14,8 @@ export const TEXTAREA_VARIANTS: OnThisPageItem[] = [
 const BASE = 'w-full px-3 py-2 rounded-lg border bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white placeholder-slate-400 resize-none focus:outline-none focus:ring-2 focus:border-transparent transition';
 
 export const Textarea = memo(function Textarea() {
+  const [bio, setBio] = useState('');
+
   return (
     <>
       <PreviewWrapper id="ta-default" title="Default" description="Standard multi-line text input."
@@ -29,17 +31,27 @@ export const Textarea = memo(function Textarea() {
       </PreviewWrapper>
 
       <PreviewWrapper id="ta-char-count" title="With character count" description="Textarea with a live character count indicator."
-        code={`<div className="flex justify-between mb-1.5">
-  <label className="text-sm font-medium">Bio</label>
-  <span className="text-xs text-slate-400">0 / 160</span>
-</div>
-<textarea rows={4} maxLength={160} className="..." />`}>
+        code={`<label htmlFor="bio">Bio</label>
+<textarea
+  id="bio"
+  rows={4}
+  maxLength={160}
+  onChange={(event) => setBio(event.target.value)}
+/>`}>
         <div className="p-10 max-w-sm mx-auto">
           <div className="flex justify-between mb-1.5">
             <label className="text-sm font-medium text-slate-700 dark:text-slate-300">Bio</label>
-            <span className="text-xs text-slate-400">0 / 160</span>
+            <span className="text-xs text-slate-400">{bio.length} / 160</span>
           </div>
-          <textarea rows={4} maxLength={160} placeholder="Tell us about yourself…" className={`${BASE} border-slate-300 dark:border-slate-600 focus:ring-brand-500`} />
+          <textarea
+            id="bio"
+            rows={4}
+            maxLength={160}
+            placeholder="Tell us about yourself…"
+            value={bio}
+            onChange={(event) => setBio(event.target.value)}
+            className={`${BASE} border-slate-300 dark:border-slate-600 focus:ring-brand-500`}
+          />
           <p className="mt-1 text-xs text-slate-400">Max 160 characters</p>
         </div>
       </PreviewWrapper>
@@ -75,9 +87,11 @@ export const Textarea = memo(function Textarea() {
       </PreviewWrapper>
 
       <PreviewWrapper id="ta-sizes" title="Sizes" description="Textarea row size variants."
-        code={`<textarea rows={2} className="..." />  // SM (2 rows)
-<textarea rows={4} className="..." />  // MD (4 rows)
-<textarea rows={8} className="..." />  // LG (8 rows)`}>
+        code={`<div className="space-y-3">
+  <textarea rows={2} aria-label="Small textarea" />
+  <textarea rows={4} aria-label="Medium textarea" />
+  <textarea rows={8} aria-label="Large textarea" />
+</div>`}>
         <div className="p-10 max-w-sm mx-auto space-y-4">
           {[
             { rows: 2, label: 'SM (2 rows)' },
