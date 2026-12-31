@@ -12,9 +12,9 @@ export const OnThisPage = memo<OnThisPageProps>(function OnThisPage({ items, dar
   const [activeId, setActiveId] = useState<string>('');
   const observerRef = useRef<IntersectionObserver | null>(null);
 
-  const trackColor  = darkMode ? P.forestMid  : P.creamMuted;
-  const textColor   = darkMode ? P.creamDark  : P.textMuted;
-  const activeColor = P.amberDark;
+  const trackColor  = darkMode ? '#303038' : '#D9D9DE';
+  const textColor   = darkMode ? '#fafafa' : '#62626A';
+  const activeColor = darkMode ? '#E0A4C3' : P.olive;
 
   useEffect(() => {
     setActiveId(items[0]?.id ?? '');

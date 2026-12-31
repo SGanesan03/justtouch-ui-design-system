@@ -78,13 +78,10 @@ export const SocialButtons = memo(function SocialButtons() {
 
       <PreviewWrapper id="social-full" title="Full sign-in flow" description="Complete sign-in layout with social buttons and email option."
         code={`<div className="space-y-3">
-  {socials.map(({ name, Icon }) => (
-    <button key={name} className="w-full ...">Continue with {name}</button>
-  ))}
-  <div className="relative flex items-center gap-3 py-1">
-    <div className="flex-1 h-px bg-slate-200" /><span className="text-xs text-slate-400">or</span><div className="flex-1 h-px bg-slate-200" />
-  </div>
-  <button className="w-full px-4 py-2.5 rounded-lg bg-brand-600 text-white text-sm font-semibold">Continue with email</button>
+  <button type="button" className="w-full px-4 py-2.5 rounded-lg border">Continue with Google</button>
+  <button type="button" className="w-full px-4 py-2.5 rounded-lg border">Continue with GitHub</button>
+  <div className="flex items-center gap-3"><hr /><span>or</span><hr /></div>
+  <button type="button" className="w-full px-4 py-2.5 rounded-lg bg-brand-600 text-white">Continue with email</button>
 </div>`}>
         <div className="p-10 max-w-xs mx-auto space-y-3">
           {SOCIALS.map(({ name, Icon }) => (

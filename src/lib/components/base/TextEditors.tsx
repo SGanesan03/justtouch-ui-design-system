@@ -67,7 +67,14 @@ export const TextEditors = memo(function TextEditors() {
       </PreviewWrapper>
 
       <PreviewWrapper id="te-full" title="Full toolbar" description="Full-featured editor with all formatting options."
-        code={`// Full toolbar with text, alignment, list, link, image, and code controls`}>
+        code={`<TextEditor>
+  <Toolbar>
+    <FormatTools />
+    <AlignmentTools />
+    <InsertTools />
+  </Toolbar>
+  <EditorContent />
+</TextEditor>`}>
         <div className="p-10 max-w-lg mx-auto">
           <div className="rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
             <div className="flex items-center flex-wrap gap-0.5 px-3 py-2 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
@@ -89,7 +96,10 @@ export const TextEditors = memo(function TextEditors() {
       </PreviewWrapper>
 
       <PreviewWrapper id="te-floating" title="Floating toolbar" description="Toolbar that appears above selected text."
-        code={`// Floating toolbar appears on text selection via JS`}>
+        code={`<TextEditor>
+  <FloatingToolbar when="selection" />
+  <EditorContent />
+</TextEditor>`}>
         <div className="p-10 max-w-lg mx-auto">
           <div className="relative">
             <div className="absolute -top-10 left-1/2 -translate-x-1/2 inline-flex items-center gap-0.5 px-2 py-1.5 rounded-lg bg-slate-900 shadow-lg">

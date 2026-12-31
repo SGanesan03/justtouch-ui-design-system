@@ -49,9 +49,11 @@ export const Select = memo(function Select() {
       </PreviewWrapper>
 
       <PreviewWrapper id="select-sizes" title="Sizes" description="Select input size variants from SM to LG."
-        code={`<select className="w-full appearance-none px-2.5 py-1.5 rounded-md border border-slate-300 text-xs">...</select>  // SM
-<select className="w-full appearance-none px-3 py-2 rounded-lg border border-slate-300 text-sm">...</select>    // MD
-<select className="w-full appearance-none px-4 py-3 rounded-xl border border-slate-300 text-base">...</select>  // LG`}>
+        code={`<div className="space-y-3">
+  <select aria-label="Small size" className="px-2 py-1 text-xs"><option>Small</option></select>
+  <select aria-label="Medium size" className="px-3 py-2 text-sm"><option>Medium</option></select>
+  <select aria-label="Large size" className="px-4 py-3 text-base"><option>Large</option></select>
+</div>`}>
         <div className="p-10 max-w-xs mx-auto space-y-4">
           {[
             { label: 'SM', cls: 'px-2.5 py-1.5 rounded-md text-xs' },

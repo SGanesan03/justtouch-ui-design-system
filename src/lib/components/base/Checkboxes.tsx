@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo, useState, useEffect, useRef } from 'react';
 import { PreviewWrapper } from '@components/PreviewWrapper';
 import type { OnThisPageItem } from '@justtouch/ui';
 
@@ -17,6 +17,14 @@ const ITEMS = ['Comments', 'Candidates', 'Offers', 'New features', 'Security upd
 export const Checkboxes = memo(function Checkboxes() {
   const [checked, setChecked] = useState<Record<string, boolean>>({ Comments: true, 'New features': true });
   const toggle = (k: string) => setChecked((p) => ({ ...p, [k]: !p[k] }));
+
+  const checkboxRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (checkboxRef.current) {
+      checkboxRef.current.indeterminate = true;
+    }
+  }, []);
 
   return (
     <>
@@ -39,7 +47,15 @@ export const Checkboxes = memo(function Checkboxes() {
       </PreviewWrapper>
 
       <PreviewWrapper id="checkbox-indeterminate" title="Indeterminate" description="Partial selection state for parent checkboxes."
-        code={`// Set via ref: checkboxRef.current.indeterminate = true`}>
+        code={`const checkboxRef = useRef<HTMLInputElement>(null);
+
+useEffect(() => {
+  if (checkboxRef.current) {
+    checkboxRef.current.indeterminate = true;
+  }
+}, []);
+
+<input ref={checkboxRef} type="checkbox" />`}>
         <div className="p-10 flex items-center justify-center gap-4">
           <div className="w-4 h-4 rounded border-2 border-brand-600 bg-brand-600 flex items-center justify-center">
             <span className="w-2 h-0.5 bg-white rounded-full" />

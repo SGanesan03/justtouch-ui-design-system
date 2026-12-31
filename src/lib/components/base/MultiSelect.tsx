@@ -21,7 +21,7 @@ function MultiSelectInput({ label, defaultSelected = [] }: { label: string; defa
     <div className="w-72">
       <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{label}</label>
       <div className="relative">
-        <div onClick={() => setOpen((o) => !o)} className="flex flex-wrap gap-1.5 p-2 pr-8 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 min-h-[42px] cursor-pointer hover:border-slate-400 transition">
+        <div role="button" tabIndex={0} aria-expanded={open} aria-label={`${label} multi-select`} onClick={() => setOpen((o) => !o)} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setOpen((o) => !o); } }} className="flex flex-wrap gap-1.5 p-2 pr-8 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 min-h-[42px] cursor-pointer hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 transition">
           {selected.length === 0 && <span className="text-sm text-slate-400 self-center px-1">Select teams…</span>}
           {selected.map((tag) => (
             <span key={tag} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-brand-50 dark:bg-brand-950/50 text-brand-700 dark:text-brand-300 text-xs font-medium">
@@ -61,7 +61,10 @@ export const MultiSelect = memo(function MultiSelect() {
       </PreviewWrapper>
 
       <PreviewWrapper id="ms-open" title="Open state" description="Multi-select with the dropdown list open."
-        code={`// Dropdown list visible with checkmark on selected items`}>
+        code={`<div role="listbox" className="rounded-xl border border-slate-200 bg-white py-1">
+  <button role="option" aria-selected="true" className="w-full px-3 py-2 text-left">Design ✓</button>
+  <button role="option" className="w-full px-3 py-2 text-left">Engineering</button>
+</div>`}>
         <div className="p-10 flex items-start justify-center">
           <div className="w-72">
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Teams (open)</label>
@@ -99,8 +102,12 @@ export const MultiSelect = memo(function MultiSelect() {
       </PreviewWrapper>
 
       <PreviewWrapper id="ms-error" title="Error state" description="Multi-select with a validation error message."
-        code={`<div className="flex flex-wrap gap-1.5 p-2 rounded-lg border border-rose-400 min-h-[42px] cursor-pointer">...</div>
-<p className="mt-1 text-xs text-rose-600">Please select at least one team.</p>`}>
+        code={`<div>
+  <div aria-invalid="true" className="flex flex-wrap gap-1.5 p-2 rounded-lg border border-rose-400 min-h-[42px]">
+    <span>Design</span>
+  </div>
+  <p className="mt-1 text-xs text-rose-600">Please select at least one team.</p>
+</div>`}>
         <div className="p-10 flex items-start justify-center">
           <div className="w-72">
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Teams</label>

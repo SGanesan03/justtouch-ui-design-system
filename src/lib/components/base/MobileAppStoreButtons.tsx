@@ -28,78 +28,85 @@ const STORES = [
 export const MobileAppStoreButtons = memo(function MobileAppStoreButtons() {
   return (
     <>
-      <PreviewWrapper id="mas-dark" title="Dark background" description="App Store and Google Play buttons on a dark background."
-        code={`<a href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-black text-white hover:bg-slate-800 transition shadow-sm">
+      <PreviewWrapper id="mas-dark" title="Dark background" description="Presents App Store and Google Play download actions on a dark surface for high-contrast mobile callouts."
+        code={`<button type="button" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-black text-white hover:bg-slate-800 transition shadow-sm">
   <AppleIcon />
   <div>
     <div className="text-[10px] opacity-70 leading-none">Download on the</div>
     <div className="text-sm font-semibold leading-tight mt-0.5">App Store</div>
   </div>
-</a>`}>
+</button>`}>
         <div className="p-10 flex flex-wrap items-center justify-center gap-4">
           {STORES.map(({ Icon, top, bottom }) => (
-            <a key={bottom} href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-black text-white hover:bg-slate-800 transition shadow-sm">
+            <button type="button" key={bottom} aria-label={`Download from ${bottom}`} className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-black text-white hover:bg-slate-800 transition shadow-sm">
               <Icon />
               <div>
                 <div className="text-[10px] opacity-70 leading-none">{top}</div>
                 <div className="text-sm font-semibold leading-tight mt-0.5">{bottom}</div>
               </div>
-            </a>
+            </button>
           ))}
         </div>
       </PreviewWrapper>
 
-      <PreviewWrapper id="mas-light" title="Light / outline" description="App store buttons with a light border style."
-        code={`<a href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-900 hover:bg-slate-50 transition shadow-sm">...</a>`}>
+      <PreviewWrapper id="mas-light" title="Light / outline" description="Shows bordered App Store and Google Play actions for light surfaces and secondary marketing areas."
+        code={`<button type="button" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-slate-300 bg-white text-slate-900">
+  <AppStoreIcon />
+  <span>Download on the App Store</span>
+</button>`}>
         <div className="p-10 flex flex-wrap items-center justify-center gap-4">
           {STORES.map(({ Icon, top, bottom }) => (
-            <a key={bottom} href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition shadow-sm">
+            <button type="button" key={bottom} aria-label={`Download from ${bottom}`} className="inline-flex items-center gap-3 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800 transition shadow-sm">
               <Icon />
               <div>
                 <div className="text-[10px] text-slate-500 leading-none">{top}</div>
                 <div className="text-sm font-semibold leading-tight mt-0.5">{bottom}</div>
               </div>
-            </a>
+            </button>
           ))}
         </div>
       </PreviewWrapper>
 
-      <PreviewWrapper id="mas-stacked" title="Stacked layout" description="Vertically stacked app store buttons."
+      <PreviewWrapper id="mas-stacked" title="Stacked layout" description="Uses a vertical stack when both download stores must remain equally prominent in a narrow layout."
         code={`<div className="flex flex-col gap-3">
-  <a href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-black text-white">...</a>
-  <a href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-black text-white">...</a>
+  <button type="button">App Store</button>
+  <button type="button">Google Play</button>
 </div>`}>
         <div className="p-10 flex items-center justify-center">
           <div className="flex flex-col gap-3">
             {STORES.map(({ Icon, top, bottom }) => (
-              <a key={bottom} href="#" className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-black text-white hover:bg-slate-800 transition shadow-sm">
+              <button type="button" key={bottom} aria-label={`Download from ${bottom}`} className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-black text-white hover:bg-slate-800 transition shadow-sm">
                 <Icon />
                 <div>
                   <div className="text-[10px] opacity-70 leading-none">{top}</div>
                   <div className="text-sm font-semibold leading-tight mt-0.5">{bottom}</div>
                 </div>
-              </a>
+              </button>
             ))}
           </div>
         </div>
       </PreviewWrapper>
 
-      <PreviewWrapper id="mas-sizes" title="Sizes" description="App store button size variants."
-        code={`<a href="#" className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-black text-white text-xs">...</a>`}>
+      <PreviewWrapper id="mas-sizes" title="Sizes" description="Demonstrates small, medium, and large download badge sizes for different page densities."
+        code={`<div className="flex items-end gap-3">
+  <AppStoreButton size="sm" />
+  <AppStoreButton size="md" />
+  <AppStoreButton size="lg" />
+</div>`}>
         <div className="p-10 flex flex-wrap items-end justify-center gap-4">
           {[
-            { px: 'px-3 py-2',   gap: 'gap-2',   icon: 'w-4 h-4', top: 'text-[9px]',  bot: 'text-xs',  r: 'rounded-lg',  label: 'SM' },
-            { px: 'px-5 py-3',   gap: 'gap-3',   icon: 'w-6 h-6', top: 'text-[10px]', bot: 'text-sm',  r: 'rounded-xl',  label: 'MD' },
-            { px: 'px-6 py-4',   gap: 'gap-4',   icon: 'w-7 h-7', top: 'text-xs',     bot: 'text-base',r: 'rounded-xl',  label: 'LG' },
+            { px: 'px-3 py-2',   gap: 'gap-2',   top: 'text-[9px]',  bot: 'text-xs',  r: 'rounded-lg',  label: 'SM' },
+            { px: 'px-5 py-3',   gap: 'gap-3',   top: 'text-[10px]', bot: 'text-sm',  r: 'rounded-xl',  label: 'MD' },
+            { px: 'px-6 py-4',   gap: 'gap-4',   top: 'text-xs',     bot: 'text-base', r: 'rounded-xl',  label: 'LG' },
           ].map(({ px, gap, top, bot, r, label }) => (
             <div key={label} className="flex flex-col items-center gap-2">
-              <a href="#" className={`inline-flex items-center ${gap} ${px} ${r} bg-black text-white hover:bg-slate-800 transition shadow-sm`}>
+              <button type="button" aria-label="Download on the App Store" className={`inline-flex items-center ${gap} ${px} ${r} bg-black text-white hover:bg-slate-800 transition shadow-sm`}>
                 <AppleIcon />
                 <div>
                   <div className={`${top} opacity-70 leading-none`}>Download on the</div>
                   <div className={`${bot} font-semibold leading-tight mt-0.5`}>App Store</div>
                 </div>
-              </a>
+              </button>
               <span className="text-xs text-slate-400">{label}</span>
             </div>
           ))}

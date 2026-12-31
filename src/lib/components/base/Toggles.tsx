@@ -98,7 +98,10 @@ export const Toggles = memo(function Toggles() {
       </PreviewWrapper>
 
       <PreviewWrapper id="toggle-disabled" title="Disabled" description="Toggle in disabled on and off states."
-        code={`<button role="switch" disabled className="relative inline-flex h-6 w-11 rounded-full bg-brand-600 opacity-50 cursor-not-allowed">...</button>`}>
+        code={`<div className="flex gap-4">
+  <button role="switch" aria-checked="false" disabled>Off</button>
+  <button role="switch" aria-checked="true" disabled>On</button>
+</div>`}>
         <div className="p-10 flex items-center justify-center gap-8">
           <div className="flex flex-col items-center gap-2">
             <Toggle on={false} onToggle={() => {}} disabled />
@@ -112,9 +115,11 @@ export const Toggles = memo(function Toggles() {
       </PreviewWrapper>
 
       <PreviewWrapper id="toggle-sizes" title="Sizes" description="Toggle size scale from SM to LG."
-        code={`// SM: h-4 w-8, thumb: w-3 h-3
-// MD: h-6 w-11, thumb: w-5 h-5
-// LG: h-8 w-14, thumb: w-6 h-6`}>
+        code={`<div className="flex items-center gap-6">
+  <Toggle size="sm" />
+  <Toggle size="md" />
+  <Toggle size="lg" />
+</div>`}>
         <div className="p-10 flex flex-wrap items-center justify-center gap-8">
           {[
             { h: 'h-4', w: 'w-8',  th: 'w-3 h-3', tx: 'translate-x-4', label: 'SM' },
@@ -132,9 +137,11 @@ export const Toggles = memo(function Toggles() {
       </PreviewWrapper>
 
       <PreviewWrapper id="toggle-colors" title="Color variants" description="Toggle with semantic color variants."
-        code={`<div className="relative inline-flex h-6 w-11 rounded-full bg-emerald-600">...</div>  // Success
-<div className="relative inline-flex h-6 w-11 rounded-full bg-amber-500">...</div>   // Warning
-<div className="relative inline-flex h-6 w-11 rounded-full bg-rose-600">...</div>    // Error`}>
+        code={`<div className="flex gap-4">
+  <Toggle aria-label="Success" className="bg-emerald-600" />
+  <Toggle aria-label="Warning" className="bg-amber-500" />
+  <Toggle aria-label="Error" className="bg-rose-600" />
+</div>`}>
         <div className="p-10 flex flex-wrap items-center justify-center gap-8">
           {[
             { bg: 'bg-brand-600',   label: 'Brand' },

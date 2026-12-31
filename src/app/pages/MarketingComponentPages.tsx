@@ -14,7 +14,12 @@ export function HeroSection() {
   const submit = (e: React.FormEvent) => { e.preventDefault(); if (email) setJoined(true); };
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Hero Section" description="Full-width hero with headline, sub-copy, email CTA, and social proof strip." code="// Hero Section">
+      <PreviewWrapper title="Hero Section" description="Full-width hero with headline, sub-copy, email CTA, and social proof strip." code={`<HeroSection>
+  <HeroCopy />
+  <EmailCapture />
+  <ProductPreview />
+  <SocialProof />
+</HeroSection>`}>
         <div className="px-6 py-12 text-center space-y-6" style={{ background: `linear-gradient(160deg,${tint} 0%,#fff 60%)` }}>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
             style={{ background: tint, color: sky, border: `1px solid ${muted}` }}>
@@ -63,7 +68,10 @@ export function FeatureSection() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Feature Section" description="6-up icon feature grid with title, description, and palette accent icons." code="// Feature Section">
+      <PreviewWrapper title="Feature Section" description="6-up icon feature grid with title, description, and palette accent icons." code={`<FeatureSection>
+  <SectionHeading />
+  <FeatureGrid features={features} />
+</FeatureSection>`}>
         <div className="px-6 py-10">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold" style={{ color: navy }}>Everything you need to ship faster</h2>
@@ -92,7 +100,10 @@ export function CTASection() {
   const [clicked, setClicked] = useState(false);
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="CTA Section" description="Full-width conversion banner with gradient background and dual action buttons." code="// CTA Section">
+      <PreviewWrapper title="CTA Section" description="Full-width conversion banner with gradient background and dual action buttons." code={`<CtaSection>
+  <CtaCopy />
+  <CtaActions primary="Get started" secondary="View docs" />
+</CtaSection>`}>
         <div className="px-6 py-12 rounded-2xl text-center space-y-5 mx-4 my-4"
           style={{ background: `linear-gradient(135deg,${navy} 0%,#3D5429 100%)` }}>
           <h2 className="text-2xl font-bold text-white">Start building with JustTouch UI today</h2>
@@ -126,7 +137,9 @@ export function TestimonialsSection() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Testimonials" description="Rotating testimonial cards with star ratings and author attribution." code="// Testimonials">
+      <PreviewWrapper title="Testimonials" description="Rotating testimonial cards with star ratings and author attribution." code={`<Testimonials>
+  <TestimonialGrid testimonials={testimonials} />
+</Testimonials>`}>
         <div className="px-6 py-10">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold" style={{ color: navy }}>Loved by developers</h2>
@@ -173,7 +186,10 @@ export function PricingSection() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Pricing Section" description="Tiered pricing cards with billing toggle and feature comparison." code="// Pricing Section">
+      <PreviewWrapper title="Pricing Section" description="Tiered pricing cards with billing toggle and feature comparison." code={`<PricingSection>
+  <BillingToggle />
+  <PricingCards tiers={tiers} />
+</PricingSection>`}>
         <div className="px-6 py-10">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold" style={{ color: navy }}>Choose your plan</h2>
@@ -188,7 +204,7 @@ export function PricingSection() {
               </button>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {tiers.map(t => (
               <div key={t.name} className="p-5 rounded-2xl flex flex-col"
                 style={{ border: t.featured ? `2px solid ${sky}` : `1px solid ${surface}`, background: t.featured ? tint : '#fff' }}>
@@ -230,7 +246,10 @@ export function FAQSection() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="FAQ Section" description="Interactive accordion FAQ with animated chevron and smooth expand." code="// FAQ Section">
+      <PreviewWrapper title="FAQ Section" description="Interactive accordion FAQ with animated chevron and smooth expand." code={`<FaqSection>
+  <FaqHeading />
+  <FaqAccordion items={faqItems} />
+</FaqSection>`}>
         <div className="px-6 py-10">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold" style={{ color: navy }}>Frequently asked questions</h2>
@@ -266,7 +285,11 @@ export function FooterSection() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Footer" description="Multi-column sitemap footer with newsletter input and legal links." code="// Footer">
+      <PreviewWrapper title="Footer" description="Multi-column sitemap footer with newsletter input and legal links." code={`<Footer>
+  <BrandColumn />
+  <FooterLinks />
+  <NewsletterForm />
+</Footer>`}>
         <div className="px-6 py-10" style={{ background: navy }}>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
             <div>
@@ -322,7 +345,10 @@ export function BannerSection() {
   const visible = banners.filter(b => !dismissed.includes(b.id));
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Banners" description="Announcement, warning, and cookie consent banners with dismiss action." code="// Banners">
+      <PreviewWrapper title="Banners" description="Announcement, warning, and cookie consent banners with dismiss action." code={`<BannerStack>
+  <AnnouncementBanner dismissible />
+  <CookieConsentBanner />
+</BannerStack>`}>
         <div className="p-5 space-y-3">
           {visible.map(b => (
             <div key={b.id} className="flex items-center justify-between px-4 py-3 rounded-xl"
@@ -356,7 +382,10 @@ export function BlogSection() {
   const filtered = cat === 'All' ? posts : posts.filter(p => p.cat === cat);
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Blog Section" description="Article card grid with category filter tabs." code="// Blog Section">
+      <PreviewWrapper title="Blog Section" description="Article card grid with category filter tabs." code={`<BlogSection>
+  <CategoryTabs />
+  <ArticleGrid posts={posts} />
+</BlogSection>`}>
         <div className="px-6 py-10">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold" style={{ color: navy }}>From the blog</h2>
@@ -370,7 +399,7 @@ export function BlogSection() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {filtered.map(p => (
-              <div key={p.title} className="p-5 rounded-2xl cursor-pointer hover:shadow-md transition"
+              <div key={p.title} className="p-5 rounded-2xl"
                 style={{ border: `1px solid ${surface}`, background: '#fff' }}>
                 <div className="h-28 rounded-xl mb-4 flex items-center justify-center"
                   style={{ background: tint, backgroundImage: 'linear-gradient(135deg,rgba(221,161,94,0.12) 0%,rgba(40,54,24,0.04) 100%)' }}>
@@ -393,9 +422,12 @@ export function ContactSection() {
   const submit = (e: React.FormEvent) => { e.preventDefault(); setSent(true); setTimeout(() => setSent(false), 3000); };
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Contact Section" description="Inquiry form with name, email, message fields and success state." code="// Contact Section">
+      <PreviewWrapper title="Contact Section" description="Inquiry form with name, email, message fields and success state." code={`<ContactSection>
+  <ContactDetails />
+  <ContactForm onSubmit={handleSubmit} />
+</ContactSection>`}>
         <div className="px-6 py-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
             <div>
               <h2 className="text-xl font-bold mb-2" style={{ color: navy }}>Get in touch</h2>
               <p className="text-sm mb-6" style={{ color: text }}>Have a question or want to work together? We'd love to hear from you.</p>
@@ -449,7 +481,10 @@ export function TeamSection() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Team Section" description="Leadership grid with avatar initials, role, and bio." code="// Team Section">
+      <PreviewWrapper title="Team Section" description="Leadership grid with avatar initials, role, and bio." code={`<TeamSection>
+  <TeamHeading />
+  <TeamGrid members={teamMembers} />
+</TeamSection>`}>
         <div className="px-6 py-10">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold" style={{ color: navy }}>Meet the team</h2>
@@ -478,7 +513,10 @@ export function NewsletterCTA() {
   const submit = (e: React.FormEvent) => { e.preventDefault(); if (email) setDone(true); };
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Newsletter CTA" description="Full-width email capture section with incentive copy and success state." code="// Newsletter CTA">
+      <PreviewWrapper title="Newsletter CTA" description="Full-width email capture section with incentive copy and success state." code={`<NewsletterCta>
+  <NewsletterCopy />
+  <EmailCapture onSubmit={handleSubscribe} />
+</NewsletterCta>`}>
         <div className="px-6 py-12 text-center space-y-5 rounded-2xl mx-4 my-4"
           style={{ background: tint, border: `1px solid ${muted}` }}>
           <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center" style={{ background: sky }}>
@@ -519,7 +557,10 @@ export function SocialProofSection() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Social Proof" description="Logo wall with trusted company names and aggregate stats strip." code="// Social Proof">
+      <PreviewWrapper title="Social Proof" description="Logo wall with trusted company names and aggregate stats strip." code={`<SocialProofSection>
+  <LogoWall logos={logos} />
+  <MetricsStrip metrics={metrics} />
+</SocialProofSection>`}>
         <div className="px-6 py-10 space-y-8">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: muted }}>Trusted by teams at</p>

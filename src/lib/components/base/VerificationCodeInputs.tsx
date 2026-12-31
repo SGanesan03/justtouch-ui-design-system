@@ -76,7 +76,11 @@ export const VerificationCodeInputs = memo(function VerificationCodeInputs() {
       </PreviewWrapper>
 
       <PreviewWrapper id="otp-filled" title="Filled state" description="OTP input with all digits entered."
-        code={`// All inputs filled — show verify button`}>
+        code={`<div className="flex gap-2" aria-label="Verification code">
+  {[1, 2, 3, 4, 5, 6].map((digit) => (
+    <input key={digit} value={digit} readOnly maxLength={1} />
+  ))}
+</div>`}>
         <div className="p-10 flex flex-col items-center gap-4">
           <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Code entered</p>
           <div className="flex gap-2">
@@ -89,7 +93,12 @@ export const VerificationCodeInputs = memo(function VerificationCodeInputs() {
       </PreviewWrapper>
 
       <PreviewWrapper id="otp-error" title="Error state" description="OTP input with an invalid code error."
-        code={`// Show error border and message when code is invalid`}>
+        code={`<div>
+  <OtpInput aria-invalid="true" />
+  <p role="alert" className="text-sm text-rose-600">
+    That verification code is invalid.
+  </p>
+</div>`}>
         <div className="p-10 flex flex-col items-center gap-3">
           <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Enter the 6-digit code</p>
           <div className="flex gap-2">
@@ -103,7 +112,10 @@ export const VerificationCodeInputs = memo(function VerificationCodeInputs() {
       </PreviewWrapper>
 
       <PreviewWrapper id="otp-success" title="Success state" description="OTP input after successful verification."
-        code={`// Show success state after code is verified`}>
+        code={`<div role="status" className="flex items-center gap-2 text-emerald-700">
+  <CheckCircleIcon />
+  <span>Verification successful</span>
+</div>`}>
         <div className="p-10 flex flex-col items-center gap-3">
           <div className="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-950/50 flex items-center justify-center">
             <svg viewBox="0 0 24 24" className="w-6 h-6 text-emerald-600 fill-none stroke-current stroke-2"><path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" /></svg>

@@ -15,12 +15,12 @@ interface LandingPageProps {
 }
 
 const FEATURES = [
-  { icon: LayoutGrid, title: '8 Categories',   desc: 'Base, App UI, Marketing, Auth, Dashboards, Settings, Shared, and Marketing pages.', action: 'overview'     },
-  { icon: Palette,    title: 'Dark Mode Ready', desc: 'Every component ships with light and dark variants via Tailwind class strategy.',     action: 'colors'       },
-  { icon: ShieldCheck,title: 'ARIA Accessible', desc: 'Focus rings, semantic HTML, keyboard navigation built into every block.',             action: 'buttons'      },
-  { icon: Layers,     title: 'TSX Ownership',   desc: 'Copy clean TypeScript source. No runtime, no lock-in, no subscriptions.',            action: 'tables'       },
-  { icon: Zap,        title: 'Zero Bloat',      desc: 'React + Tailwind + Lucide only. Ships as tree-shaken static assets.',                action: 'installation' },
-  { icon: Sparkles,   title: 'Full Templates',  desc: 'Landing pages, Pricing, Blog, Legal, About — assembled and ready to ship.',          action: 'about-pages'  },
+  { icon: LayoutGrid, title: 'Complete Catalog', desc: 'Base components, application UI, shared pages, and marketing sections in one system.', action: 'overview' },
+  { icon: Palette, title: 'Dark Mode Ready', desc: 'Light and dark surfaces use a consistent semantic token set with accessible contrast.', action: 'overview' },
+  { icon: ShieldCheck, title: 'ARIA Accessible', desc: 'Focus rings, semantic HTML, keyboard navigation, and accessible control labels.', action: 'buttons' },
+  { icon: Layers, title: 'TSX Ownership', desc: 'Copy clean TypeScript source. No runtime, no lock-in, no subscriptions.', action: 'tables' },
+  { icon: Zap, title: 'Zero Bloat', desc: 'React + Tailwind + Lucide only. Ships as tree-shaken static assets.', action: 'overview' },
+  { icon: Sparkles, title: 'Full Templates', desc: 'Landing pages, Pricing, Blog, Legal, About — assembled and ready to ship.', action: 'about-pages' },
 ] as const;
 
 export const LandingPage = memo<LandingPageProps>(function LandingPage({
@@ -42,7 +42,7 @@ export const LandingPage = memo<LandingPageProps>(function LandingPage({
         <div className="flex items-center justify-center gap-3 px-4 py-2 text-xs"
           style={{ background: P.olive, color: '#fff' }}>
           <span className="w-1.5 h-1.5 rounded-full bg-white/60 shrink-0" />
-          <span>JustTouch UI v4.0 is live — 240+ components, fully open source</span>
+          <span>JustTouch UI v4.0 is live — 31 component groups, fully open source</span>
           <button onClick={dismissBanner} className="ml-2 opacity-70 hover:opacity-100 shrink-0"
             aria-label="Dismiss">
             <X className="w-3.5 h-3.5" />
@@ -87,7 +87,7 @@ export const LandingPage = memo<LandingPageProps>(function LandingPage({
       <section className="relative max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden">
 
         {/* Background logo watermark — unique gradient IDs: landing-bg-* */}
-        <div className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 w-[680px] h-[680px] opacity-50" aria-hidden="true">
+        <div className="pointer-events-none select-none absolute right-0 top-1/2 -translate-y-1/2 w-[520px] h-[520px] opacity-30 hidden lg:block" aria-hidden="true">
           <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
             <defs>
               <linearGradient id="landing-bg-a" x1="0" y1="0" x2="1" y2="1">
@@ -130,11 +130,11 @@ export const LandingPage = memo<LandingPageProps>(function LandingPage({
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] mb-6"
               style={{ color: T.text }}>
               Build UIs that<br />
-              <span style={{ color: P.olive }}>ship on time.</span>
+              <span style={{ color: darkMode ? P.oliveMid : P.olive }}>ship on time.</span>
             </h1>
 
             <p className="text-base sm:text-lg leading-relaxed mb-8 max-w-lg" style={{ color: T.textSub }}>
-              240+ accessible React components. Copy the TSX, own the code,
+              31 accessible React component groups. Copy the TSX, own the code,
               ship production interfaces in minutes — not weeks.
             </p>
 
@@ -145,7 +145,7 @@ export const LandingPage = memo<LandingPageProps>(function LandingPage({
                 <Sparkles className="w-4 h-4" />
                 Browse components
               </button>
-              <button onClick={() => onNavigateDocs('introduction')}
+              <button onClick={() => onNavigateDocs('overview')}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium transition hover:opacity-70"
                 style={{ background: T.cardBg, color: T.text, border: `1px solid ${T.border}` }}>
                 <BookOpen className="w-4 h-4" style={{ color: T.textSub }} />
@@ -170,14 +170,14 @@ export const LandingPage = memo<LandingPageProps>(function LandingPage({
           </div>
 
           {/* Right: stats card stack */}
-          <div className="flex flex-col gap-3">
-            {LANDING_STATS.map((stat, i) => (
-              <button key={stat.page} onClick={() => onNavigateDocs(stat.page)}
+          <div className="flex flex-col gap-3 overflow-hidden">
+            {LANDING_STATS.map((stat) => (
+              <button key={`${stat.page}-${stat.label}`} onClick={() => onNavigateDocs(stat.page)}
                 className="flex items-center justify-between px-5 py-4 rounded-xl text-left transition hover:shadow-md group"
                 style={{
                   background: T.cardBg,
                   border: `1px solid ${T.border}`,
-                  transform: `translateX(${i % 2 === 0 ? '0' : '12px'})`,
+                  transform: undefined,
                 }}>
                 <div>
                   <p className="text-xs mb-0.5" style={{ color: T.textSub }}>{stat.label}</p>
@@ -210,9 +210,9 @@ export const LandingPage = memo<LandingPageProps>(function LandingPage({
           </div>
 
           {/* Fixed: button instead of article+role=button */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-3">
             {FEATURES.map(({ icon: Icon, title, desc, action }) => (
-              <button key={action} type="button"
+              <button key={title} type="button"
                 onClick={() => onNavigateDocs(action)}
                 className="text-left p-4 rounded-xl border transition hover:shadow-sm focus:outline-none"
                 style={{ background: T.cardBg, borderColor: T.border }}>

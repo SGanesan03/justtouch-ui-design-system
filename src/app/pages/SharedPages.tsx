@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
 import { PreviewWrapper } from '@components/PreviewWrapper';
 import { JustTouchLogo } from '@components';
+import { P } from '@justtouch/ui';
 import { Eye, EyeOff, Check, ArrowLeft, Mail, Lock, User } from 'lucide-react';
 
-const sky = '#D9B1C7', navy = '#3A0D2C', tint = '#EDD6E5';
-const surface = '#D9B1C7', muted = '#B8849E', text = '#8B5A72';
+const sky     = P.olive;
+const navy    = P.textDark;
+const tint    = P.creamMid;
+const surface = P.creamMuted;
+const muted   = P.textMuted;
+const text    = P.textMuted;
 
 export function LoginPage() {
   const [showPw, setShowPw] = useState(false);
@@ -19,7 +24,12 @@ export function LoginPage() {
   };
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Log In" description="Centered login form with email/password, show-password toggle, and loading state." code="// Login Page">
+      <PreviewWrapper title="Log In" description="Centered login form with email/password, show-password toggle, and loading state." code={`<AuthLayout>
+  <LoginForm
+    onSubmit={handleLogin}
+    allowPasswordReset
+  />
+</AuthLayout>`}>
         <div className="p-8 max-w-sm mx-auto space-y-5">
           <div className="text-center">
             <JustTouchLogo size="md" />
@@ -88,7 +98,11 @@ export function SignupPage() {
   const next = (e: React.FormEvent) => { e.preventDefault(); setStep(s => Math.min(s + 1, 3)); };
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Sign Up" description="Multi-step registration flow with plan selection and account creation." code="// Sign Up Page">
+      <PreviewWrapper title="Sign Up" description="Multi-step registration flow with plan selection and account creation." code={`<RegistrationFlow>
+  <PlanStep />
+  <AccountStep />
+  <ConfirmationStep />
+</RegistrationFlow>`}>
         <div className="p-8 max-w-sm mx-auto space-y-5">
           <div className="text-center">
             <JustTouchLogo size="md" />
@@ -187,7 +201,10 @@ export function VerificationPage() {
   };
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Email Verification" description="6-digit OTP input with auto-advance, backspace navigation, and success state." code="// Verification Page">
+      <PreviewWrapper title="Email Verification" description="6-digit OTP input with auto-advance, backspace navigation, and success state." code={`<VerificationForm>
+  <OtpInput length={6} autoAdvance />
+  <VerifyButton />
+</VerificationForm>`}>
         <div className="p-8 max-w-sm mx-auto text-center space-y-5">
           {!verified ? (
             <>
@@ -233,7 +250,11 @@ export function ForgotPasswordPage() {
   const [newPw, setNewPw] = useState('');
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Forgot Password" description="Password reset flow: email request → confirmation → new password → success." code="// Forgot Password">
+      <PreviewWrapper title="Forgot Password" description="Password reset flow: email request → confirmation → new password → success." code={`<PasswordResetFlow>
+  <EmailRequestStep />
+  <ResetLinkConfirmation />
+  <NewPasswordStep />
+</PasswordResetFlow>`}>
         <div className="p-8 max-w-sm mx-auto space-y-5">
           {step === 'request' && (
             <>
@@ -251,8 +272,8 @@ export function ForgotPasswordPage() {
                   style={{ border: `1px solid ${muted}`, color: navy }} />
               </div>
               <button onClick={() => setStep('sent')} className="w-full py-2.5 rounded-lg text-sm font-semibold text-white" style={{ background: sky }}>Send reset link</button>
-              <button onClick={() => {}} className="w-full flex items-center justify-center gap-1.5 text-xs font-medium" style={{ color: text }}>
-                <ArrowLeft className="w-3.5 h-3.5" />Back to login
+              <button onClick={() => setStep('request')} className="w-full flex items-center justify-center gap-1.5 text-xs font-medium" style={{ color: text }}>
+                <ArrowLeft className="w-3.5 h-3.5" />Back to email request
               </button>
             </>
           )}
@@ -288,7 +309,9 @@ export function ForgotPasswordPage() {
               </div>
               <h3 className="text-base font-bold" style={{ color: navy }}>Password reset!</h3>
               <p className="text-xs" style={{ color: text }}>You can now sign in with your new password.</p>
-              <button onClick={() => setStep('request')} className="text-xs font-medium" style={{ color: sky }}>Reset demo</button>
+              <button onClick={() => setStep('request')} className="w-full flex items-center justify-center gap-1.5 text-xs font-medium" style={{ color: text }}>
+                <ArrowLeft className="w-3.5 h-3.5" />Back to email request
+              </button>
             </div>
           )}
         </div>
@@ -306,7 +329,11 @@ export function PricingPage() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Pricing Page" description="Interactive billing toggle with monthly/annual pricing and feature lists." code="// Pricing Page">
+      <PreviewWrapper title="Pricing Page" description="Interactive billing toggle with monthly/annual pricing and feature lists." code={`<PricingPage>
+  <BillingToggle />
+  <PricingGrid tiers={tiers} />
+  <FeatureComparison />
+</PricingPage>`}>
         <div className="p-6">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold" style={{ color: navy }}>Simple, transparent pricing</h2>
@@ -322,7 +349,7 @@ export function PricingPage() {
               </button>
             </div>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {tiers.map(t => (
               <div key={t.name} className="p-5 rounded-2xl flex flex-col"
                 style={{ border: t.featured ? `2px solid ${sky}` : `1px solid ${surface}`, background: t.featured ? tint : '#fff' }}>
@@ -358,7 +385,10 @@ export function PricingPage() {
 export function ErrorPage({ onBack }: { onBack: () => void }) {
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="404 Error Page" description="Branded 404 page with illustration and recovery navigation." code="// 404 Page">
+      <PreviewWrapper title="404 Error Page" description="Branded 404 page with illustration and recovery navigation." code={`<ErrorPage status={404}>
+  <ErrorIllustration />
+  <RecoveryActions />
+</ErrorPage>`}>
         <div className="p-12 text-center space-y-5">
           <div className="w-24 h-24 mx-auto rounded-3xl flex items-center justify-center" style={{ background: tint }}>
             <svg viewBox="0 0 80 80" className="w-16 h-16">
@@ -397,7 +427,12 @@ export function EmailTemplatePage() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Email Templates" description="Transactional email layouts: welcome, password reset, and invoice." code="// Email Templates">
+      <PreviewWrapper title="Email Templates" description="Transactional email layouts: welcome, password reset, and invoice." code={`<EmailTemplate>
+  <EmailHeader />
+  <EmailContent />
+  <EmailCallToAction />
+  <EmailFooter />
+</EmailTemplate>`}>
         <div className="p-5">
           <div className="flex gap-1.5 mb-5">
             {tabs.map(t => (

@@ -1,18 +1,23 @@
 import { useState } from 'react';
 import { PreviewWrapper } from '@components/PreviewWrapper';
+import { P } from '@justtouch/ui';
 import {
   Search, BookOpen, ChevronRight, Check, Save, Upload,
   Eye, EyeOff, Key, Plus, ArrowUpRight, ArrowDownRight,
   DollarSign, Users, TrendingUp, Activity,
 } from 'lucide-react';
 
-// Plum & Gold palette tokens
-const olive = '#6A1B4D', forest = '#3A0D2C', cream = '#F3E6EF';
-const creamMid = '#EDD6E5', creamBorder = '#D9B1C7', amber = '#D9B1C7';
-const amberDark = '#C6A24B', textMuted = '#8B5A72';
-// aliases for readability
-const navy = forest, tint = creamMid;
-const surface = creamBorder, muted = '#B8849E', text = textMuted;
+const olive    = P.olive;
+const forest   = P.forest;
+const cream    = P.cream;
+const amberDark = P.amberDark;
+const navy     = P.textDark;
+const tint     = P.creamMid;
+const surface  = P.creamMuted;
+const muted    = P.textMuted;
+const text     = P.textMuted;
+const amber    = P.amber;
+const creamBorder = P.creamMuted;
 
 export function AnalyticsDashboard() {
   const [activeTab, setActiveTab] = useState('Overview');
@@ -20,10 +25,10 @@ export function AnalyticsDashboard() {
   const tabs = ['Overview', 'Revenue', 'Users', 'Retention'];
   const ranges = ['Last 7 days', 'Last 30 days', 'Last 90 days'];
   const kpis = [
-    { label: 'Monthly Revenue', val: '\u20b918,42,500', delta: '+14.2%', up: true,  icon: DollarSign, sub: 'vs \u20b916.1L last mo' },
-    { label: 'Active Users',    val: '2,840',           delta: '+8.4%',  up: true,  icon: Users,       sub: '312 new this week' },
-    { label: 'Conversion Rate', val: '3.6%',            delta: '-0.4%',  up: false, icon: TrendingUp,  sub: 'Drop at checkout step' },
-    { label: 'Avg Load Time',   val: '112 ms',          delta: '-19%',   up: true,  icon: Activity,    sub: 'P95: 340 ms' },
+    { label: 'Monthly Revenue', val: '₹18,42,500', delta: '+14.2%', up: true,  icon: DollarSign, sub: 'vs ₹16.1L last mo' },
+    { label: 'Active Users',    val: '2,840',       delta: '+8.4%',  up: true,  icon: Users,      sub: '312 new this week' },
+    { label: 'Conversion Rate', val: '3.6%',        delta: '-0.4%',  up: false, icon: TrendingUp, sub: 'Drop at checkout step' },
+    { label: 'Avg Load Time',   val: '112 ms',      delta: '-19%',   up: true,  icon: Activity,   sub: 'P95: 340 ms' },
   ];
   const months = ['Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const pts1: [number,number][] = [[0,100],[70,82],[140,88],[210,55],[280,62],[350,28],[420,18],[500,10]];
@@ -42,21 +47,25 @@ export function AnalyticsDashboard() {
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Analytics Dashboard" description="Advanced SaaS analytics with multi-series chart, device donut, KPI cards with sub-metrics, and sortable top-pages table." code="// Analytics Dashboard">
+      <PreviewWrapper title="Analytics Dashboard" description="SaaS analytics with multi-series chart, device donut, KPI cards, and top-pages table." code={`<main className="grid gap-4">
+  <MetricCards metrics={metrics} />
+  <LineChart data={revenueData} />
+  <DataTable rows={topPages} />
+</main>`}>
         <div style={{ background: cream }}>
-          <div className="px-5 pt-4 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderBottom: `1px solid ${surface}` }}>
+          <div className="px-4 pt-4 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderBottom: `1px solid ${surface}` }}>
             <div>
               <h3 className="text-sm font-bold" style={{ color: navy }}>Analytics Overview</h3>
               <p className="text-xs" style={{ color: text }}>Updated 2 min ago</p>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <select value={dateRange} onChange={e => setDateRange(e.target.value)} className="text-xs px-2.5 py-1.5 rounded-lg focus:outline-none" style={{ border: `1px solid ${surface}`, background: '#fff', color: navy }}>
                 {ranges.map(r => <option key={r}>{r}</option>)}
               </select>
-              <div className="flex gap-0.5 p-0.5 rounded-lg" style={{ background: tint, border: `1px solid ${surface}` }}>
+              <div className="flex gap-0.5 p-0.5 rounded-lg overflow-x-auto" style={{ background: tint, border: `1px solid ${surface}` }}>
                 {tabs.map(t => (
-                  <button key={t} onClick={() => setActiveTab(t)} className="px-2.5 py-1 rounded-md text-xs font-semibold transition"
-                    style={{ background: activeTab === t ? '#fff' : 'transparent', color: activeTab === t ? navy : text, boxShadow: activeTab === t ? '0 1px 3px rgba(40,54,24,0.1)' : 'none' }}>{t}</button>
+                  <button key={t} onClick={() => setActiveTab(t)} className="px-2.5 py-1 rounded-md text-xs font-semibold transition whitespace-nowrap"
+                    style={{ background: activeTab === t ? '#fff' : 'transparent', color: activeTab === t ? navy : text }}>{t}</button>
                 ))}
               </div>
             </div>
@@ -64,25 +73,25 @@ export function AnalyticsDashboard() {
           <div className="p-4 space-y-4">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               {kpis.map(k => (
-                <div key={k.label} className="p-3.5 rounded-xl" style={{ background: '#fff', border: `1px solid ${surface}` }}>
+                <div key={k.label} className="p-3 rounded-xl" style={{ background: '#fff', border: `1px solid ${surface}` }}>
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-xs font-medium" style={{ color: text }}>{k.label}</p>
-                    <div className="w-6 h-6 rounded-lg flex items-center justify-center" style={{ background: tint }}>
+                    <p className="text-xs font-medium truncate pr-1" style={{ color: text }}>{k.label}</p>
+                    <div className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0" style={{ background: tint }}>
                       <k.icon className="w-3 h-3" style={{ color: amberDark }} />
                     </div>
                   </div>
-                  <p className="text-lg font-bold" style={{ color: navy }}>{k.val}</p>
+                  <p className="text-base font-bold" style={{ color: navy }}>{k.val}</p>
                   <div className="flex items-center justify-between mt-1">
                     <span className="inline-flex items-center gap-0.5 text-xs font-semibold" style={{ color: k.up ? '#065f46' : '#991b1b' }}>
                       {k.up ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}{k.delta}
                     </span>
-                    <span className="text-[10px]" style={{ color: text }}>{k.sub}</span>
+                    <span className="text-[10px] hidden sm:block" style={{ color: text }}>{k.sub}</span>
                   </div>
                 </div>
               ))}
             </div>
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              <div className="lg:col-span-2 p-4 rounded-xl" style={{ background: '#fff', border: `1px solid ${surface}` }}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="md:col-span-2 p-4 rounded-xl" style={{ background: '#fff', border: `1px solid ${surface}` }}>
                 <div className="flex items-center justify-between mb-2">
                   <div>
                     <h4 className="text-xs font-semibold" style={{ color: navy }}>Sessions & Revenue</h4>
@@ -93,19 +102,21 @@ export function AnalyticsDashboard() {
                     <span className="flex items-center gap-1"><span className="w-3 h-0.5 inline-block rounded" style={{ background: amber }} />Revenue</span>
                   </div>
                 </div>
-                <svg viewBox="0 0 500 120" className="w-full h-28">
-                  <defs>
-                    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={olive} stopOpacity="0.2" /><stop offset="100%" stopColor={olive} stopOpacity="0" /></linearGradient>
-                    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={amber} stopOpacity="0.15" /><stop offset="100%" stopColor={amber} stopOpacity="0" /></linearGradient>
-                  </defs>
-                  {[30,60,90].map(y => <line key={y} x1="0" y1={y} x2="500" y2={y} stroke={surface} strokeWidth="0.5" />)}
-                  {months.map((m,i) => <text key={m} x={i*70+4} y="118" fontSize="7" fill={text}>{m}</text>)}
-                  <path d={`M${pts1.map(([x,y])=>`${x} ${y}`).join(' L')} L500 120 L0 120 Z`} fill="url(#g1)" />
-                  <path d={`M${pts1.map(([x,y])=>`${x} ${y}`).join(' L')}`} fill="none" stroke={olive} strokeWidth="2" strokeLinecap="round" />
-                  <path d={`M${pts2.map(([x,y])=>`${x} ${y}`).join(' L')} L500 120 L0 120 Z`} fill="url(#g2)" />
-                  <path d={`M${pts2.map(([x,y])=>`${x} ${y}`).join(' L')}`} fill="none" stroke={amber} strokeWidth="1.5" strokeLinecap="round" strokeDasharray="4 2" />
-                  {pts1.map(([x,y],i) => <circle key={i} cx={x} cy={y} r="2.5" fill="#fff" stroke={olive} strokeWidth="1.5" />)}
-                </svg>
+                <div className="overflow-x-auto">
+                  <svg viewBox="0 0 500 120" className="w-full h-28 min-w-[280px]">
+                    <defs>
+                      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={olive} stopOpacity="0.2" /><stop offset="100%" stopColor={olive} stopOpacity="0" /></linearGradient>
+                      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={amber} stopOpacity="0.15" /><stop offset="100%" stopColor={amber} stopOpacity="0" /></linearGradient>
+                    </defs>
+                    {[30,60,90].map(y => <line key={y} x1="0" y1={y} x2="500" y2={y} stroke={surface} strokeWidth="0.5" />)}
+                    {months.map((m,i) => <text key={m} x={i*70+4} y="118" fontSize="7" fill={text}>{m}</text>)}
+                    <path d={`M${pts1.map(([x,y])=>`${x} ${y}`).join(' L')} L500 120 L0 120 Z`} fill="url(#g1)" />
+                    <path d={`M${pts1.map(([x,y])=>`${x} ${y}`).join(' L')}`} fill="none" stroke={olive} strokeWidth="2" strokeLinecap="round" />
+                    <path d={`M${pts2.map(([x,y])=>`${x} ${y}`).join(' L')} L500 120 L0 120 Z`} fill="url(#g2)" />
+                    <path d={`M${pts2.map(([x,y])=>`${x} ${y}`).join(' L')}`} fill="none" stroke={amber} strokeWidth="1.5" strokeLinecap="round" strokeDasharray="4 2" />
+                    {pts1.map(([x,y],i) => <circle key={i} cx={x} cy={y} r="2.5" fill="#fff" stroke={olive} strokeWidth="1.5" />)}
+                  </svg>
+                </div>
               </div>
               <div className="p-4 rounded-xl flex flex-col" style={{ background: '#fff', border: `1px solid ${surface}` }}>
                 <h4 className="text-xs font-semibold mb-3" style={{ color: navy }}>Traffic by Device</h4>
@@ -137,22 +148,24 @@ export function AnalyticsDashboard() {
                 <h4 className="text-xs font-semibold" style={{ color: navy }}>Top Pages</h4>
                 <span className="text-[10px]" style={{ color: text }}>Sorted by views</span>
               </div>
-              <table className="w-full text-xs" style={{ background: '#fff' }}>
-                <thead><tr style={{ borderBottom: `1px solid ${surface}` }}>
-                  {['Page','Views','Bounce','Avg Time',''].map(h => <th key={h} className="px-4 py-2 text-left font-semibold" style={{ color: text }}>{h}</th>)}
-                </tr></thead>
-                <tbody>
-                  {rows.map((r,i) => (
-                    <tr key={r.page} style={{ borderBottom: i < rows.length-1 ? `1px solid ${surface}` : 'none' }}>
-                      <td className="px-4 py-2.5 font-medium" style={{ color: navy }}>{r.page}</td>
-                      <td className="px-4 py-2.5 font-semibold" style={{ color: navy }}>{r.views}</td>
-                      <td className="px-4 py-2.5" style={{ color: text }}>{r.bounce}</td>
-                      <td className="px-4 py-2.5" style={{ color: text }}>{r.time}</td>
-                      <td className="px-4 py-2.5"><span style={{ color: r.up ? '#065f46' : '#991b1b' }}>{r.up ? <ArrowUpRight className="w-3 h-3 inline" /> : <ArrowDownRight className="w-3 h-3 inline" />}</span></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs" style={{ background: '#fff' }}>
+                  <thead><tr style={{ borderBottom: `1px solid ${surface}` }}>
+                    {['Page','Views','Bounce','Avg Time',''].map(h => <th key={h} className="px-4 py-2 text-left font-semibold whitespace-nowrap" style={{ color: text }}>{h}</th>)}
+                  </tr></thead>
+                  <tbody>
+                    {rows.map((r,i) => (
+                      <tr key={r.page} style={{ borderBottom: i < rows.length-1 ? `1px solid ${surface}` : 'none' }}>
+                        <td className="px-4 py-2.5 font-medium whitespace-nowrap" style={{ color: navy }}>{r.page}</td>
+                        <td className="px-4 py-2.5 font-semibold whitespace-nowrap" style={{ color: navy }}>{r.views}</td>
+                        <td className="px-4 py-2.5 whitespace-nowrap" style={{ color: text }}>{r.bounce}</td>
+                        <td className="px-4 py-2.5 whitespace-nowrap" style={{ color: text }}>{r.time}</td>
+                        <td className="px-4 py-2.5"><span style={{ color: r.up ? '#065f46' : '#991b1b' }}>{r.up ? <ArrowUpRight className="w-3 h-3 inline" /> : <ArrowDownRight className="w-3 h-3 inline" />}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -184,26 +197,30 @@ export function OperationsDashboard() {
   };
   const pColor: Record<string, string> = { High: '#991b1b', Med: amberDark, Low: olive };
   const summary = [
-    { label: 'Total',   val: projects.length,                              color: navy },
+    { label: 'Total',   val: projects.length,                                color: navy },
     { label: 'Active',  val: projects.filter(p=>p.status==='Active').length,  color: '#065f46' },
     { label: 'Done',    val: projects.filter(p=>p.status==='Done').length,    color: amberDark },
     { label: 'Blocked', val: projects.filter(p=>p.status==='Blocked').length, color: '#991b1b' },
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Operations Dashboard" description="Advanced project tracker with search, priority badges, owner avatars, progress bars, and summary stats." code="// Operations Dashboard">
+      <PreviewWrapper title="Operations Dashboard" description="Project tracker with search, priority badges, owner avatars, progress bars, and summary stats." code={`<section>
+  <ProjectFilters />
+  <ProjectTable projects={projects} />
+  <ProgressSummary />
+</section>`}>
         <div style={{ background: cream }}>
-          <div className="px-5 pt-4 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderBottom: `1px solid ${surface}` }}>
+          <div className="px-4 pt-4 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderBottom: `1px solid ${surface}` }}>
             <div>
               <h3 className="text-sm font-bold" style={{ color: navy }}>Project Tracker</h3>
               <p className="text-xs" style={{ color: text }}>Q4 2024 · 5 active projects</p>
             </div>
-            <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white" style={{ background: olive }}>
+            <button className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white self-start sm:self-auto" style={{ background: olive }}>
               <Plus className="w-3.5 h-3.5" />New Project
             </button>
           </div>
           <div className="p-4 space-y-4">
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {summary.map(s => (
                 <div key={s.label} className="p-3 rounded-xl text-center" style={{ background: '#fff', border: `1px solid ${surface}` }}>
                   <p className="text-xl font-bold" style={{ color: s.color }}>{s.val}</p>
@@ -224,40 +241,42 @@ export function OperationsDashboard() {
               </div>
             </div>
             <div className="rounded-xl overflow-hidden" style={{ border: `1px solid ${surface}` }}>
-              <table className="w-full text-xs" style={{ background: '#fff' }}>
-                <thead><tr style={{ background: tint, borderBottom: `1px solid ${surface}` }}>
-                  {['Project','Owner','Priority','Status','Progress','Due'].map(h => <th key={h} className="px-3 py-2.5 text-left font-semibold" style={{ color: text }}>{h}</th>)}
-                </tr></thead>
-                <tbody>
-                  {filtered.map((p, i) => (
-                    <tr key={p.name} style={{ borderBottom: i < filtered.length-1 ? `1px solid ${surface}` : 'none' }}>
-                      <td className="px-3 py-3">
-                        <p className="font-semibold" style={{ color: navy }}>{p.name}</p>
-                        <p className="text-[10px]" style={{ color: text }}>{p.team}</p>
-                      </td>
-                      <td className="px-3 py-3">
-                        <div className="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-bold text-white" style={{ background: olive }}>{p.owner}</div>
-                      </td>
-                      <td className="px-3 py-3">
-                        <span className="text-[10px] font-semibold" style={{ color: pColor[p.priority] }}>{p.priority}</span>
-                      </td>
-                      <td className="px-3 py-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold" style={{ background: sColor[p.status].bg, color: sColor[p.status].color }}>{p.status}</span>
-                      </td>
-                      <td className="px-3 py-3 w-28">
-                        <div className="flex items-center gap-2">
-                          <div className="flex-1 h-1.5 rounded-full" style={{ background: surface }}>
-                            <div className="h-1.5 rounded-full" style={{ width: `${p.progress}%`, background: p.status === 'Blocked' ? '#f87171' : olive }} />
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs" style={{ background: '#fff' }}>
+                  <thead><tr style={{ background: tint, borderBottom: `1px solid ${surface}` }}>
+                    {['Project','Owner','Priority','Status','Progress','Due'].map(h => <th key={h} className="px-3 py-2.5 text-left font-semibold whitespace-nowrap" style={{ color: text }}>{h}</th>)}
+                  </tr></thead>
+                  <tbody>
+                    {filtered.map((p, i) => (
+                      <tr key={p.name} style={{ borderBottom: i < filtered.length-1 ? `1px solid ${surface}` : 'none' }}>
+                        <td className="px-3 py-3 min-w-[140px]">
+                          <p className="font-semibold" style={{ color: navy }}>{p.name}</p>
+                          <p className="text-[10px]" style={{ color: text }}>{p.team}</p>
+                        </td>
+                        <td className="px-3 py-3">
+                          <div className="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-bold text-white" style={{ background: olive }}>{p.owner}</div>
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap">
+                          <span className="text-[10px] font-semibold" style={{ color: pColor[p.priority] }}>{p.priority}</span>
+                        </td>
+                        <td className="px-3 py-3">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap" style={{ background: sColor[p.status].bg, color: sColor[p.status].color }}>{p.status}</span>
+                        </td>
+                        <td className="px-3 py-3 min-w-[100px]">
+                          <div className="flex items-center gap-2">
+                            <div className="flex-1 h-1.5 rounded-full" style={{ background: surface }}>
+                              <div className="h-1.5 rounded-full" style={{ width: `${p.progress}%`, background: p.status === 'Blocked' ? '#f87171' : olive }} />
+                            </div>
+                            <span className="text-[10px] font-semibold shrink-0" style={{ color: navy }}>{p.progress}%</span>
                           </div>
-                          <span className="text-[10px] font-semibold shrink-0" style={{ color: navy }}>{p.progress}%</span>
-                        </div>
-                      </td>
-                      <td className="px-3 py-3" style={{ color: text }}>{p.due}</td>
-                    </tr>
-                  ))}
-                  {filtered.length === 0 && <tr><td colSpan={6} className="px-3 py-6 text-center" style={{ color: text }}>No projects match your filter.</td></tr>}
-                </tbody>
-              </table>
+                        </td>
+                        <td className="px-3 py-3 whitespace-nowrap" style={{ color: text }}>{p.due}</td>
+                      </tr>
+                    ))}
+                    {filtered.length === 0 && <tr><td colSpan={6} className="px-3 py-6 text-center" style={{ color: text }}>No projects match your filter.</td></tr>}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -285,34 +304,38 @@ export function ProfileSettings() {
     { key: 'notifications', label: 'Notifications' },
   ];
   const notifItems = [
-    { key: 'product'  as const, label: 'Product updates',  desc: 'New components, templates, and releases' },
-    { key: 'security' as const, label: 'Security alerts',  desc: 'Login attempts and account changes' },
-    { key: 'marketing'as const, label: 'Marketing emails', desc: 'Tips, tutorials, and promotions' },
-    { key: 'digest'   as const, label: 'Weekly digest',    desc: 'Summary of activity every Monday' },
+    { key: 'product'   as const, label: 'Product updates',  desc: 'New components, templates, and releases' },
+    { key: 'security'  as const, label: 'Security alerts',  desc: 'Login attempts and account changes' },
+    { key: 'marketing' as const, label: 'Marketing emails', desc: 'Tips, tutorials, and promotions' },
+    { key: 'digest'    as const, label: 'Weekly digest',    desc: 'Summary of activity every Monday' },
   ];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Profile Settings" description="Advanced tabbed settings page with profile editor, password change, and granular notification controls." code="// Profile Settings">
+      <PreviewWrapper title="Profile Settings" description="Tabbed settings page with profile editor, password change, and notification controls." code={`<SettingsLayout>
+  <ProfileForm />
+  <PasswordForm />
+  <NotificationToggles />
+</SettingsLayout>`}>
         <div style={{ background: cream }}>
-          <div className="px-5 pt-4 pb-0" style={{ borderBottom: `1px solid ${surface}` }}>
+          <div className="px-4 pt-4 pb-0" style={{ borderBottom: `1px solid ${surface}` }}>
             <h3 className="text-sm font-bold mb-3" style={{ color: navy }}>Account Settings</h3>
-            <div className="flex gap-0">
+            <div className="flex gap-0 overflow-x-auto">
               {tabs.map(t => (
                 <button key={t.key} onClick={() => setTab(t.key)}
-                  className="px-4 py-2 text-xs font-semibold border-b-2 transition"
+                  className="px-4 py-2 text-xs font-semibold border-b-2 transition whitespace-nowrap"
                   style={{ borderColor: tab === t.key ? olive : 'transparent', color: tab === t.key ? olive : text, background: 'transparent' }}>
                   {t.label}
                 </button>
               ))}
             </div>
           </div>
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             {tab === 'profile' && (
               <div className="space-y-4">
-                <div className="flex items-center gap-4 p-4 rounded-xl" style={{ background: '#fff', border: `1px solid ${surface}` }}>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl" style={{ background: '#fff', border: `1px solid ${surface}` }}>
                   <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-xl font-bold text-white shrink-0"
                     style={{ background: `linear-gradient(135deg,${olive},${forest})` }}>SK</div>
-                  <div className="flex-1">
+                  <div className="flex-1 min-w-0">
                     <p className="text-sm font-semibold" style={{ color: navy }}>Selvaraj K</p>
                     <p className="text-xs" style={{ color: text }}>selva@justtouch.io · Pro Team</p>
                     <button className="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-lg text-xs font-semibold"
@@ -320,7 +343,7 @@ export function ProfileSettings() {
                       <Upload className="w-3 h-3" />Change photo
                     </button>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full text-xs font-semibold" style={{ background: '#d1fae5', color: '#065f46' }}>Active</span>
+                  <span className="px-2 py-0.5 rounded-full text-xs font-semibold self-start sm:self-auto" style={{ background: '#d1fae5', color: '#065f46' }}>Active</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[['Full name', name, setName],['Email address', email, setEmail],['Job title', role, setRole]].map(([label, val, setter]) => (
@@ -338,9 +361,9 @@ export function ProfileSettings() {
                       style={{ border: `1px solid ${surface}`, color: navy, background: '#fff' }} />
                   </div>
                 </div>
-                <div className="flex items-center justify-between pt-2" style={{ borderTop: `1px solid ${surface}` }}>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2" style={{ borderTop: `1px solid ${surface}` }}>
                   <p className="text-xs" style={{ color: text }}>Last updated Dec 10, 2024</p>
-                  <button onClick={save} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white" style={{ background: olive }}>
+                  <button onClick={save} className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-white self-start sm:self-auto" style={{ background: olive }}>
                     {saved ? <><Check className="w-4 h-4" />Saved!</> : <><Save className="w-4 h-4" />Save changes</>}
                   </button>
                 </div>
@@ -380,7 +403,7 @@ export function ProfileSettings() {
               <div className="space-y-2">
                 {notifItems.map(n => (
                   <div key={n.key} className="flex items-center justify-between p-3.5 rounded-xl" style={{ background: '#fff', border: `1px solid ${surface}` }}>
-                    <div>
+                    <div className="min-w-0 pr-3">
                       <p className="text-sm font-medium" style={{ color: navy }}>{n.label}</p>
                       <p className="text-xs" style={{ color: text }}>{n.desc}</p>
                     </div>
@@ -408,22 +431,27 @@ export function BillingSettings() {
   const apiKey = import.meta.env.VITE_API_KEY ?? 'jt_live_sk_****************************';
   const copy = () => { navigator.clipboard.writeText(apiKey); setCopied(true); setTimeout(() => setCopied(false), 2000); };
   const plans = [
-    { name: 'Starter',    price: '\u20b90',     seats: '1 seat',   features: ['31 base components','MIT license'] },
-    { name: 'Pro Team',   price: '\u20b91,499', seats: '5 seats',  features: ['240+ blocks','Figma kit','Priority support'] },
-    { name: 'Enterprise', price: '\u20b94,999', seats: 'Unlimited',features: ['Custom tokens','Dedicated SLA','White-label'] },
+    { name: 'Starter',    price: '₹0',     seats: '1 seat',    features: ['31 base components','MIT license'] },
+    { name: 'Pro Team',   price: '₹1,499', seats: '5 seats',   features: ['240+ blocks','Figma kit','Priority support'] },
+    { name: 'Enterprise', price: '₹4,999', seats: 'Unlimited', features: ['Custom tokens','Dedicated SLA','White-label'] },
   ];
   const invoices = [
-    { id: 'INV-2024-11', date: 'Nov 1, 2024',  amount: '\u20b91,499', status: 'Paid',    method: 'Visa \u00b7\u00b7\u00b7\u00b7 4242' },
-    { id: 'INV-2024-10', date: 'Oct 1, 2024',  amount: '\u20b91,499', status: 'Paid',    method: 'Visa \u00b7\u00b7\u00b7\u00b7 4242' },
-    { id: 'INV-2024-09', date: 'Sep 1, 2024',  amount: '\u20b91,499', status: 'Paid',    method: 'Visa \u00b7\u00b7\u00b7\u00b7 4242' },
-    { id: 'INV-2024-08', date: 'Aug 1, 2024',  amount: '\u20b91,499', status: 'Refunded',method: 'Visa \u00b7\u00b7\u00b7\u00b7 4242' },
+    { id: 'INV-2024-11', date: 'Nov 1, 2024', amount: '₹1,499', status: 'Paid',     method: 'Visa ···· 4242' },
+    { id: 'INV-2024-10', date: 'Oct 1, 2024', amount: '₹1,499', status: 'Paid',     method: 'Visa ···· 4242' },
+    { id: 'INV-2024-09', date: 'Sep 1, 2024', amount: '₹1,499', status: 'Paid',     method: 'Visa ···· 4242' },
+    { id: 'INV-2024-08', date: 'Aug 1, 2024', amount: '₹1,499', status: 'Refunded', method: 'Visa ···· 4242' },
   ];
   const usage = [{ label: 'API calls', used: 8420, limit: 10000 }, { label: 'Seats', used: 3, limit: 5 }, { label: 'Storage', used: 2.1, limit: 5 }];
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Billing & API Keys" description="Advanced billing page with plan switcher, usage meters, invoice history with status, and secure API key management." code="// Billing Settings">
+      <PreviewWrapper title="Billing & API Keys" description="Billing page with plan switcher, usage meters, invoice history, and API key management." code={`<BillingPage>
+  <PlanSwitcher />
+  <UsageMeters />
+  <InvoiceTable />
+  <ApiKeyManager />
+</BillingPage>`}>
         <div style={{ background: cream }}>
-          <div className="px-5 pt-4 pb-3" style={{ borderBottom: `1px solid ${surface}` }}>
+          <div className="px-4 pt-4 pb-3" style={{ borderBottom: `1px solid ${surface}` }}>
             <h3 className="text-sm font-bold" style={{ color: navy }}>Billing & Subscription</h3>
             <p className="text-xs" style={{ color: text }}>Manage your plan, usage, and payment details</p>
           </div>
@@ -467,13 +495,13 @@ export function BillingSettings() {
                 <span className="text-[10px] px-2 py-0.5 rounded-full" style={{ background: '#d1fae5', color: '#065f46' }}>Live</span>
               </div>
               <div className="flex items-center gap-2">
-                <div className="flex-1 px-3 py-2 rounded-lg font-mono text-xs overflow-hidden" style={{ background: tint, color: navy, border: `1px solid ${surface}` }}>
-                  {showKey ? apiKey : '\u2022'.repeat(32)}
+                <div className="flex-1 px-3 py-2 rounded-lg font-mono text-xs overflow-hidden min-w-0" style={{ background: tint, color: navy, border: `1px solid ${surface}` }}>
+                  <span className="block truncate">{showKey ? apiKey : '•'.repeat(32)}</span>
                 </div>
-                <button onClick={() => setShowKey(s => !s)} className="p-2 rounded-lg" style={{ border: `1px solid ${surface}`, color: text }}>
+                <button onClick={() => setShowKey(s => !s)} className="p-2 rounded-lg shrink-0" style={{ border: `1px solid ${surface}`, color: text }}>
                   {showKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
-                <button onClick={copy} className="px-3 py-2 rounded-lg text-xs font-semibold transition"
+                <button onClick={copy} className="px-3 py-2 rounded-lg text-xs font-semibold transition shrink-0"
                   style={{ background: copied ? '#d1fae5' : tint, color: copied ? '#065f46' : amberDark, border: `1px solid ${surface}` }}>
                   {copied ? <Check className="w-3.5 h-3.5" /> : <Key className="w-3.5 h-3.5" />}
                 </button>
@@ -485,26 +513,28 @@ export function BillingSettings() {
                 <h4 className="text-xs font-semibold" style={{ color: navy }}>Invoice History</h4>
                 <button className="text-xs font-medium" style={{ color: amberDark }}>Export all</button>
               </div>
-              <table className="w-full text-xs" style={{ background: '#fff' }}>
-                <thead><tr style={{ borderBottom: `1px solid ${surface}` }}>
-                  {['Invoice','Date','Amount','Method','Status',''].map(h => <th key={h} className="px-3 py-2 text-left font-semibold" style={{ color: text }}>{h}</th>)}
-                </tr></thead>
-                <tbody>
-                  {invoices.map((inv, i) => (
-                    <tr key={inv.id} style={{ borderBottom: i < invoices.length-1 ? `1px solid ${surface}` : 'none' }}>
-                      <td className="px-3 py-2.5 font-medium" style={{ color: navy }}>{inv.id}</td>
-                      <td className="px-3 py-2.5" style={{ color: text }}>{inv.date}</td>
-                      <td className="px-3 py-2.5 font-semibold" style={{ color: navy }}>{inv.amount}</td>
-                      <td className="px-3 py-2.5" style={{ color: text }}>{inv.method}</td>
-                      <td className="px-3 py-2.5">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold"
-                          style={{ background: inv.status === 'Paid' ? '#d1fae5' : '#fee2e2', color: inv.status === 'Paid' ? '#065f46' : '#991b1b' }}>{inv.status}</span>
-                      </td>
-                      <td className="px-3 py-2.5"><button className="text-[10px] font-medium" style={{ color: amberDark }}>PDF</button></td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs" style={{ background: '#fff' }}>
+                  <thead><tr style={{ borderBottom: `1px solid ${surface}` }}>
+                    {['Invoice','Date','Amount','Method','Status',''].map(h => <th key={h} className="px-3 py-2 text-left font-semibold whitespace-nowrap" style={{ color: text }}>{h}</th>)}
+                  </tr></thead>
+                  <tbody>
+                    {invoices.map((inv, i) => (
+                      <tr key={inv.id} style={{ borderBottom: i < invoices.length-1 ? `1px solid ${surface}` : 'none' }}>
+                        <td className="px-3 py-2.5 font-medium whitespace-nowrap" style={{ color: navy }}>{inv.id}</td>
+                        <td className="px-3 py-2.5 whitespace-nowrap" style={{ color: text }}>{inv.date}</td>
+                        <td className="px-3 py-2.5 font-semibold whitespace-nowrap" style={{ color: navy }}>{inv.amount}</td>
+                        <td className="px-3 py-2.5 whitespace-nowrap" style={{ color: text }}>{inv.method}</td>
+                        <td className="px-3 py-2.5">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold whitespace-nowrap"
+                            style={{ background: inv.status === 'Paid' ? '#d1fae5' : '#fee2e2', color: inv.status === 'Paid' ? '#065f46' : '#991b1b' }}>{inv.status}</span>
+                        </td>
+                        <td className="px-3 py-2.5"><button className="text-[10px] font-medium" style={{ color: amberDark }}>PDF</button></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -518,12 +548,12 @@ export function HelpCenter() {
   const [cat, setCat] = useState('All');
   const cats = ['All', 'Setup', 'Tokens', 'Theming', 'A11y'];
   const articles = [
-    { title: 'Getting started with JustTouch UI',   cat: 'Setup',   views: '4.2k', read: '3 min', updated: 'Dec 8' },
-    { title: 'Customising design tokens & palette', cat: 'Tokens',  views: '3.1k', read: '5 min', updated: 'Dec 5' },
-    { title: 'Dark mode implementation guide',      cat: 'Theming', views: '2.8k', read: '4 min', updated: 'Nov 30' },
-    { title: 'Accessibility & ARIA best practices', cat: 'A11y',    views: '1.9k', read: '6 min', updated: 'Nov 22' },
-    { title: 'Integrating with Next.js App Router', cat: 'Setup',   views: '2.4k', read: '4 min', updated: 'Nov 18' },
-    { title: 'Using CSS custom properties with Tailwind', cat: 'Tokens', views: '1.6k', read: '3 min', updated: 'Nov 10' },
+    { title: 'Getting started with JustTouch UI',        cat: 'Setup',   views: '4.2k', read: '3 min', updated: 'Dec 8' },
+    { title: 'Customising design tokens & palette',      cat: 'Tokens',  views: '3.1k', read: '5 min', updated: 'Dec 5' },
+    { title: 'Dark mode implementation guide',           cat: 'Theming', views: '2.8k', read: '4 min', updated: 'Nov 30' },
+    { title: 'Accessibility & ARIA best practices',      cat: 'A11y',    views: '1.9k', read: '6 min', updated: 'Nov 22' },
+    { title: 'Integrating with Next.js App Router',      cat: 'Setup',   views: '2.4k', read: '4 min', updated: 'Nov 18' },
+    { title: 'Using CSS custom properties with Tailwind',cat: 'Tokens',  views: '1.6k', read: '3 min', updated: 'Nov 10' },
   ];
   const popular = articles.slice(0, 3);
   const filtered = articles.filter(a =>
@@ -532,9 +562,13 @@ export function HelpCenter() {
   );
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Help Center" description="Advanced help center with category filters, popular articles, search, and article metadata." code="// Help Center">
+      <PreviewWrapper title="Help Center" description="Help center with category filters, popular articles, search, and article metadata." code={`<HelpCenter>
+  <SearchInput />
+  <CategoryFilters />
+  <ArticleList />
+</HelpCenter>`}>
         <div style={{ background: cream }}>
-          <div className="px-5 py-8 text-center" style={{ background: `linear-gradient(160deg,${tint} 0%,${cream} 100%)`, borderBottom: `1px solid ${surface}` }}>
+          <div className="px-4 py-8 text-center" style={{ background: `linear-gradient(160deg,${tint} 0%,${cream} 100%)`, borderBottom: `1px solid ${surface}` }}>
             <h3 className="text-lg font-bold mb-1" style={{ color: navy }}>How can we help?</h3>
             <p className="text-xs mb-4" style={{ color: text }}>Search 50+ articles and guides</p>
             <div className="relative max-w-sm mx-auto">
@@ -550,7 +584,7 @@ export function HelpCenter() {
                 <p className="text-xs font-semibold mb-2" style={{ color: text }}>POPULAR ARTICLES</p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   {popular.map(a => (
-                    <div key={a.title} className="p-3 rounded-xl cursor-pointer" style={{ background: '#fff', border: `1px solid ${surface}` }}>
+                    <div key={a.title} className="p-3 rounded-xl" style={{ background: '#fff', border: `1px solid ${surface}` }}>
                       <div className="w-7 h-7 rounded-lg flex items-center justify-center mb-2" style={{ background: tint }}>
                         <BookOpen className="w-3.5 h-3.5" style={{ color: amberDark }} />
                       </div>
@@ -569,7 +603,7 @@ export function HelpCenter() {
             </div>
             <div className="space-y-2">
               {filtered.map(a => (
-                <div key={a.title} className="flex items-center gap-3 p-3.5 rounded-xl cursor-pointer transition" style={{ border: `1px solid ${surface}`, background: '#fff' }}>
+                <div key={a.title} className="flex items-center gap-3 p-3.5 rounded-xl transition" style={{ border: `1px solid ${surface}`, background: '#fff' }}>
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ background: tint }}>
                     <BookOpen className="w-4 h-4" style={{ color: amberDark }} />
                   </div>
@@ -578,7 +612,7 @@ export function HelpCenter() {
                     <p className="text-xs" style={{ color: text }}>{a.cat} · {a.read} read · Updated {a.updated}</p>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-[10px]" style={{ color: text }}>{a.views}</span>
+                    <span className="text-[10px] hidden sm:block" style={{ color: text }}>{a.views}</span>
                     <ChevronRight className="w-4 h-4" style={{ color: muted }} />
                   </div>
                 </div>
@@ -621,10 +655,10 @@ export function Changelog() {
     },
   ];
   const typeStyle: Record<string, { bg: string; color: string; label: string }> = {
-    feat:     { bg: '#d1fae5', color: '#065f46',  label: 'feat' },
-    fix:      { bg: tint,      color: amberDark,  label: 'fix' },
-    perf:     { bg: '#ede9fe', color: '#5b21b6',  label: 'perf' },
-    breaking: { bg: '#fee2e2', color: '#991b1b',  label: 'breaking' },
+    feat:     { bg: '#d1fae5', color: '#065f46', label: 'feat' },
+    fix:      { bg: tint,      color: amberDark, label: 'fix' },
+    perf:     { bg: '#ede9fe', color: '#5b21b6', label: 'perf' },
+    breaking: { bg: '#fee2e2', color: '#991b1b', label: 'breaking' },
   };
   const tagStyle: Record<string, { bg: string; color: string }> = {
     Latest: { bg: '#d1fae5', color: '#065f46' },
@@ -634,29 +668,34 @@ export function Changelog() {
   const filtered = releases.filter(r => filter === 'All' || r.tag === filter);
   return (
     <div className="space-y-6">
-      <PreviewWrapper title="Changelog" description="Advanced changelog with type-tagged items (feat/fix/breaking/perf), version filters, and breaking change warnings." code="// Changelog">
+      <PreviewWrapper title="Changelog" description="Changelog with type-tagged items (feat/fix/breaking/perf), version filters, and breaking change warnings." code={`<Changelog>
+  <ReleaseFilters />
+  <ReleaseList>
+    <Release type="breaking" />
+  </ReleaseList>
+</Changelog>`}>
         <div style={{ background: cream }}>
-          <div className="px-5 pt-4 pb-3 flex items-center justify-between" style={{ borderBottom: `1px solid ${surface}` }}>
+          <div className="px-4 pt-4 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3" style={{ borderBottom: `1px solid ${surface}` }}>
             <div>
               <h3 className="text-sm font-bold" style={{ color: navy }}>Changelog</h3>
               <p className="text-xs" style={{ color: text }}>JustTouch UI release history</p>
             </div>
-            <div className="flex gap-1">
+            <div className="flex gap-1 flex-wrap">
               {filters.map(f => (
                 <button key={f} onClick={() => setFilter(f)} className="px-2.5 py-1 rounded-lg text-xs font-semibold transition"
                   style={{ background: filter === f ? olive : 'transparent', color: filter === f ? '#fff' : text, border: `1px solid ${filter === f ? olive : surface}` }}>{f}</button>
               ))}
             </div>
           </div>
-          <div className="p-5">
+          <div className="p-4 sm:p-5">
             {filtered.map((r, i) => (
               <div key={r.version} className="flex gap-4">
                 <div className="flex flex-col items-center">
                   <div className="w-3 h-3 rounded-full mt-1 shrink-0" style={{ background: r.tag === 'Major' ? '#f87171' : olive }} />
                   {i < filtered.length - 1 && <div className="w-0.5 flex-1 mt-1" style={{ background: surface }} />}
                 </div>
-                <div className="pb-6 flex-1">
-                  <div className="flex items-center gap-2 mb-1">
+                <div className="pb-6 flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 mb-1">
                     <span className="text-sm font-bold" style={{ color: navy }}>{r.version}</span>
                     <span className="px-2 py-0.5 rounded-full text-xs font-semibold" style={{ background: tagStyle[r.tag].bg, color: tagStyle[r.tag].color }}>{r.tag}</span>
                     {r.breaking && <span className="px-2 py-0.5 rounded-full text-xs font-semibold" style={{ background: '#fee2e2', color: '#991b1b' }}>Breaking</span>}
